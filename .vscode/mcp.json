@@ -1,0 +1,21 @@
+{
+    "servers": {
+        "jira": {
+            "type": "stdio",
+            "command": "uvx",
+            "args": [
+                "mcp-atlassian"
+            ],
+            "envFile": "${workspaceFolder}/.env"
+        },
+        "github": {
+            "type": "stdio",
+            "command": "npx",
+            "args": [
+                "-y",
+                "@modelcontextprotocol/server-github"
+            ],
+            "envFile": "${workspaceFolder}/.env"
+        }
+    }
+}

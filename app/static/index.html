@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Accommodation search</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <h1>Accommodation search results</h1>
+  <div class="layout">
+    <aside id="filter-panel">
+      <fieldset id="amenities-group">
+        <legend>Amenities</legend>
+        <label><input type="checkbox" name="amenities" value="wifi"> Free WiFi</label>
+        <label><input type="checkbox" name="amenities" value="breakfast"> Breakfast included</label>
+      </fieldset>
+      <fieldset id="types-group">
+        <legend>Property type</legend>
+        <label><input type="checkbox" name="types" value="hotel"> Hotel</label>
+        <label><input type="checkbox" name="types" value="villa"> Villa</label>
+      </fieldset>
+      <button id="clear-filters" type="button" hidden>Clear filters</button>
+    </aside>
+    <main>
+      <p id="status" aria-live="polite"></p>
+      <p id="no-results" hidden>No results found</p>
+      <ul id="results"></ul>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>

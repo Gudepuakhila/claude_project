@@ -1,0 +1,5 @@
+flask>=3.0
+requests>=2.31
+pytest>=8.0
+playwright>=1.40
+pytest-playwright>=0.4

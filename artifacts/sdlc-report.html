@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';">
+<title>SDLC Report - EPMCDMETST-74029</title>
+<style>
+ body { font-family: Segoe UI, Arial, sans-serif; margin: 24px; color: #222; }
+ h1 { margin-bottom: 4px; }
+ .muted { color: #666; font-size: 12px; }
+ .badge { color: #fff; padding: 2px 8px; border-radius: 10px; font-size: 12px; white-space: nowrap; }
+ .cards { display: flex; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
+ .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; min-width: 180px; }
+ .bar { background: #eee; border-radius: 8px; height: 16px; width: 100%; }
+ .bar > div { background: #43a047; height: 16px; border-radius: 8px; width: 91%; }
+ table { border-collapse: collapse; width: 100%; margin-top: 12px; }
+ th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left; }
+ th { background: #f5f5f5; }
+ ul { margin: 0; padding-left: 16px; }
+ pre { white-space: pre-wrap; background: #fafafa; border: 1px solid #eee; padding: 8px; max-height: 400px; overflow: auto; }
+</style>
+</head>
+<body>
+<h1>Agentic SDLC Pipeline Report</h1>
+<div class="muted">Story <a href="https://jiraeu.epam.com/browse/EPMCDMETST-74029">EPMCDMETST-74029</a> - Advanced accommodation search filtering by amenities and property type (Free WiFi, Breakfast; Hotel, Villa)</div>
+<div class="cards">
+ <div class="card"><div class="muted">Overall status</div><span class="badge" style="background:#1e88e5">in progress</span></div>
+ <div class="card"><div class="muted">Current phase</div><strong>10 / 10 - Pull Request</strong><br><span class="badge" style="background:#1e88e5">in progress</span></div>
+ <div class="card"><div class="muted">Phases approved</div><strong>10 / 11</strong></div>
+ <div class="card"><div class="muted">Last updated (UTC)</div>2026-12-08T17:24:07+00:00</div>
+</div>
+<div class="bar"><div></div></div>
+<h2>Phases</h2>
+<table>
+<tr><th>#</th><th>Phase</th><th>Status</th><th>Human approval</th><th>Started / Completed</th><th>Artifacts</th></tr>
+<tr><td>0</td><td><strong>Jira Intake</strong><div class='muted'>Connect to Jira and read the user story.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T10:42:06+00:00</div><div></div></td><td class='muted'>2026-12-08T09:53:11+00:00<br>2026-12-08T10:39:45+00:00</td><td><ul><li><a href="docs/00-jira-story.md">artifacts/docs/00-jira-story.md</a><details><summary>preview</summary><pre># Phase 0 - Jira User Story: EPMCDMETST-74029
+
+## Summary
+
+Advanced accommodation search filtering by amenities and property type (Free WiFi, Breakfast; Hotel, Villa)
+
+## Metadata
+
+| Field | Value |
+|---|---|
+| Key | EPMCDMETST-74029 |
+| Type | Story |
+| Status | Open |
+| Priority | Low |
+| Assignee | Not Found |
+| Reporter | Akhila Gudepu |
+| Labels | Not Found |
+| Components | Not Found |
+| Fix Versions | Not Found |
+| Link | https://jiraeu.epam.com/browse/EPMCDMETST-74029 |
+| Source | jira |
+
+## Description
+
+h2. User Story
+*As a* traveler,
+*I want* to filter accommodation search results by amenities (Free WiFi, Breakfast included) and property type (Hotel, Villa),
+*So that* I can quickly find properties that match my preferences.
+
+h2. Background / Context
+Travelers often have non-negotiable requirements such as WiFi and breakfast, and may prefer specific property types. Providing multi-select advanced filters on search results helps them narrow options efficiently and understand when no properties match.
+
+h2. In-scope
+* Accommodation search results page filtering by:
+** Amenities: Free WiFi, Breakfast included
+** Property type: Hotel, Villa
+* Multi-select within and across filter groups
+* Positive and negative scenarios including no-results
+* Clear filters behavior
+
+h2. Out-of-scope
+* Other filters (price, rating, distance, accessibility, cancellation policies)
+* Sorting behavior
+* Saved filters/profile sync
+* Map view behavior
+
+h2. Assumptions
+* Filtering occurs on the search results page.
+* OR logic within a group (Hotel OR Villa; Free WiFi OR Breakfast included).
+* AND logic across groups (Amenities AND Property type when both are selected).
+* Results update when the user changes filters (instant or via apply—observable outcome is that results reflect selected filters).
+* A Clear filters control is available and resets selections and results.
+
+h2. Acceptance Criteria (Gherkin)
+{code:gherkin}
+Feature: Advanced accommodation search filtering (Amenities and Property Type)
+
+  Background:
+    Given the traveler is on the accommodation search results page
+    And the results list contains one or more properties
+
+  Scenario: Filter results by amenity - Free WiFi only
+    Given no filters are selected
+    When the traveler selects the &quot;Free WiFi&quot; amenity filter
+    Then only properties that offer &quot;Free WiFi&quot; are shown in the results
+    And the &quot;Free WiFi&quot; amenity filter is shown as selected
+
+  Scenario: Filter results by amenity - Breakfast included only
+    Given no filters are selected
+    When the traveler selects the &quot;Breakfast included&quot; amenity filter
+    Then only properties that offer &quot;Breakfast included&quot; are shown in the results
+    And the &quot;Breakfast included&quot; amenity filter is shown as selected
+
+  Scenario: Multi-select amenities (OR logic within Amenities group)
+    Given no filters are selected
+    When the traveler selects the &quot;Free WiFi&quot; amenity filter
+    And the traveler selects the &quot;Breakfast included&quot; amenity filter
+    Then only properties that offer &quot;Free WiFi&quot; or &quot;Breakfast included&quot; are shown in the results
+    And both &quot;Free WiFi&quot; and &quot;Breakfast included&quot; amenity filters are shown as selected
+
+  Scenario: Filter results by property type - Hotel only
+    Given no filters are selected
+    When the traveler selects the &quot;Hotel&quot; property type filter
+    Then only properties with property type &quot;Hotel&quot; are shown in the results
+    And the &quot;Hotel&quot; property type filter is shown as selected
+
+  Scenario: Filter results by property type - Villa only
+    Given no filters are selected
+    When the traveler selects the &quot;Villa&quot; property type filter
+    Then only properties with property type &quot;Villa&quot; are shown in the results
+    And the &quot;Villa&quot; property type filter is shown as selected
+
+  Scenario: Multi-select property types (OR logic within Property Type group)
+    Given no filters are selected
+    When the traveler selects the &quot;Hotel&quot; property type filter
+    And the traveler selects the &quot;Villa&quot; property type filter
+    Then only properties with property type &quot;Hotel&quot; or &quot;Villa&quot; are shown in the results
+    And both &quot;Hotel&quot; and &quot;Villa&quot; property type filters are shown as selected
+
+  Scenario: Combine amenities with property type (AND logic across groups)
+    Given no filters are selected
+    When the traveler selects the &quot;Free WiFi&quot; amenity filter
+    And the traveler selects the &quot;Hotel&quot; property type filter
+    Then only properties that offer &quot;Free WiFi&quot; and have property type &quot;Hotel&quot; are shown in the results
+    And the &quot;Free WiFi&quot; amenity filter is shown as selected
+    And the &quot;Hotel&quot; property type filter is shown as selected
+
+  Scenario: Combine multiple amenities with multiple property types (AND across groups, OR within each group)
+    Given no filters are selected
+    When the traveler selects the &quot;Free WiFi&quot; amenity filter
+    And the traveler selects the &quot;Breakfast included&quot; amenity filter
+    And the traveler selects the &quot;Hotel&quot; property type filter
+    And the traveler selects the &quot;Villa&quot; property type filter
+    Then only properties that (offer &quot;Free WiFi&quot; or &quot;Breakfast included&quot;) and (have property type &quot;Hotel&quot; or &quot;Villa&quot;) are shown in the results
+    And all selected filters are shown as selected
+
+  Scenario: No results for selected filters
+    Given no filters are selected
+    When the traveler selects a combination of filters that matches no properties
+    Then a &quot;No results found&quot; message is displayed
+    And the results list shows zero properties
+    And the selected filters remain shown as selected
+    And the traveler is shown a &quot;Clear filters&quot; control
+
+  Scenario: Clear filters after no results
+    Given the traveler has selected filters that match no properties
+    And a &quot;No results found&quot; message is displayed
+    When the traveler clicks &quot;Clear filters&quot;
+    Then no filters are selected
+    And the results list returns to the unfiltered results for the same search
+
+  Scenario: Deselecting a filter updates results accordingly
+    Given the traveler has selected the &quot;Free WiFi&quot; amenity filter
+    And only properties offering &quot;Free WiFi&quot; are shown
+    When the traveler deselects the &quot;Free WiFi&quot; amenity filter
+    Then the results list returns to the unfiltered results for the same search
+    And the &quot;Free WiFi&quot; amenity filter is shown as not selected
+
+  Scenario: Selected filters are independent across groups
+    Given the traveler has selected the &quot;Free WiFi&quot; amenity filter
+    And the traveler has selected the &quot;Villa&quot; property type filter
+    When the traveler deselects the &quot;Villa&quot; property type filter
+    Then the &quot;Free WiFi&quot; amenity filter remains selected
+    And the results list shows only properties that offer &quot;Free WiFi&quot;
+{code}
+
+## Acceptance Criteria
+
+Not Found
+</pre></details></li><li><a href="docs/jira-story.json">artifacts/docs/jira-story.json</a><details><summary>preview</summary><pre>{
+  &quot;key&quot;: &quot;EPMCDMETST-74029&quot;,
+  &quot;url&quot;: &quot;https://jiraeu.epam.com/browse/EPMCDMETST-74029&quot;,
+  &quot;summary&quot;: &quot;Advanced accommodation search filtering by amenities and property type (Free WiFi, Breakfast; Hotel, Villa)&quot;,
+  &quot;issue_type&quot;: &quot;Story&quot;,
+  &quot;status&quot;: &quot;Open&quot;,
+  &quot;priority&quot;: &quot;Low&quot;,
+  &quot;labels&quot;: [],
+  &quot;components&quot;: [],
+  &quot;fix_versions&quot;: [],
+  &quot;assignee&quot;: null,
+  &quot;reporter&quot;: &quot;Akhila Gudepu&quot;,
+  &quot;description&quot;: &quot;h2. User Story\n*As a* traveler,\n*I want* to filter accommodation search results by amenities (Free WiFi, Breakfast included) and property type (Hotel, Villa),\n*So that* I can quickly find properties that match my preferences.\n\nh2. Background / Context\nTravelers often have non-negotiable requirements such as WiFi and breakfast, and may prefer specific property types. Providing multi-select advanced filters on search results helps them narrow options efficiently and understand when no properties match.\n\nh2. In-scope\n* Accommodation search results page filtering by:\n** Amenities: Free WiFi, Breakfast included\n** Property type: Hotel, Villa\n* Multi-select within and across filter groups\n* Positive and negative scenarios including no-results\n* Clear filters behavior\n\nh2. Out-of-scope\n* Other filters (price, rating, distance, accessibility, cancellation policies)\n* Sorting behavior\n* Saved filters/profile sync\n* Map view behavior\n\nh2. Assumptions\n* Filtering occurs on the search results page.\n* OR logic within a group (Hotel OR Villa; Free WiFi OR Breakfast included).\n* AND logic across groups (Amenities AND Property type when both are selected).\n* Results update when the user changes filters (instant or via apply\u2014observable outcome is that results reflect selected filters).\n* A Clear filters control is available and resets selections and results.\n\nh2. Acceptance Criteria (Gherkin)\n{code:gherkin}\nFeature: Advanced accommodation search filtering (Amenities and Property Type)\n\n  Background:\n    Given the traveler is on the accommodation search results page\n    And the results list contains one or more properties\n\n  Scenario: Filter results by amenity - Free WiFi only\n    Given no filters are selected\n    When the traveler selects the \&quot;Free WiFi\&quot; amenity filter\n    Then only properties that offer \&quot;Free WiFi\&quot; are shown in the results\n    And the \&quot;Free WiFi\&quot; amenity filter is shown as selected\n\n  Scenario: Filter results by amenity - Breakfast included only\n    Given no filters are selected\n    When the traveler selects the \&quot;Breakfast included\&quot; amenity filter\n    Then only properties that offer \&quot;Breakfast included\&quot; are shown in the results\n    And the \&quot;Breakfast included\&quot; amenity filter is shown as selected\n\n  Scenario: Multi-select amenities (OR logic within Amenities group)\n    Given no filters are selected\n    When the traveler selects the \&quot;Free WiFi\&quot; amenity filter\n    And the traveler selects the \&quot;Breakfast included\&quot; amenity filter\n    Then only properties that offer \&quot;Free WiFi\&quot; or \&quot;Breakfast included\&quot; are shown in the results\n    And both \&quot;Free WiFi\&quot; and \&quot;Breakfast included\&quot; amenity filters are shown as selected\n\n  Scenario: Filter results by property type - Hotel only\n    Given no filters are selected\n    When the traveler selects the \&quot;Hotel\&quot; property type filter\n    Then only properties with property type \&quot;Hotel\&quot; are shown in the results\n    And the \&quot;Hotel\&quot; property type filter is shown as selected\n\n  Scenario: Filter results by property type - Villa only\n    Given no filters are selected\n    When the traveler selects the \&quot;Villa\&quot; property type filter\n    Then only properties with property type \&quot;Villa\&quot; are shown in the results\n    And the \&quot;Villa\&quot; property type filter is shown as selected\n\n  Scenario: Multi-select property types (OR logic within Property Type group)\n    Given no filters are selected\n    When the traveler selects the \&quot;Hotel\&quot; property type filter\n    And the traveler selects the \&quot;Villa\&quot; property type filter\n    Then only properties with property type \&quot;Hotel\&quot; or \&quot;Villa\&quot; are shown in the results\n    And both \&quot;Hotel\&quot; and \&quot;Villa\&quot; property type filters are shown as selected\n\n  Scenario: Combine amenities with property type (AND logic across groups)\n    Given no filters are selected\n    When the traveler selects the \&quot;Free WiFi\&quot; amenity filter\n    And the traveler selects the \&quot;Hotel\&quot; property type filter\n    Then only properties that offer \&quot;Free WiFi\&quot; and have property type \&quot;Hotel\&quot; are shown in the results\n    And the \&quot;Free WiFi\&quot; amenity filter is shown as selected\n    And the \&quot;Hotel\&quot; property type filter is shown as selected\n\n  Scenario: Combine multiple amenities with multiple property types (AND across groups, OR within each group)\n    Given no filters are selected\n    When the traveler selects the \&quot;Free WiFi\&quot; amenity filter\n    And the traveler selects the \&quot;Breakfast included\&quot; amenity filter\n    And the traveler selects the \&quot;Hotel\&quot; property type filter\n    And the traveler selects the \&quot;Villa\&quot; property type filter\n    Then only properties that (offer \&quot;Free WiFi\&quot; or \&quot;Breakfast included\&quot;) and (have property type \&quot;Hotel\&quot; or \&quot;Villa\&quot;) are shown in the results\n    And all selected filters are shown as selected\n\n  Scenario: No results for selected filters\n    Given no filters are selected\n    When the traveler selects a combination of filters that matches no properties\n    Then a \&quot;No results found\&quot; message is displayed\n    And the results list shows zero properties\n    And the selected filters remain shown as selected\n    And the traveler is shown a \&quot;Clear filters\&quot; control\n\n  Scenario: Clear filters after no results\n    Given the traveler has selected filters that match no properties\n    And a \&quot;No results found\&quot; message is displayed\n    When the traveler clicks \&quot;Clear filters\&quot;\n    Then no filters are selected\n    And the results list returns to the unfiltered results for the same search\n\n  Scenario: Deselecting a filter updates results accordingly\n    Given the traveler has selected the \&quot;Free WiFi\&quot; amenity filter\n    And only properties offering \&quot;Free WiFi\&quot; are shown\n    When the traveler deselects the \&quot;Free WiFi\&quot; amenity filter\n    Then the results list returns to the unfiltered results for the same search\n    And the \&quot;Free WiFi\&quot; amenity filter is shown as not selected\n\n  Scenario: Selected filters are independent across groups\n    Given the traveler has selected the \&quot;Free WiFi\&quot; amenity filter\n    And the traveler has selected the \&quot;Villa\&quot; property type filter\n    When the traveler deselects the \&quot;Villa\&quot; property type filter\n    Then the \&quot;Free WiFi\&quot; amenity filter remains selected\n    And the results list shows only properties that offer \&quot;Free WiFi\&quot;\n{code}&quot;,
+  &quot;acceptance_criteria&quot;: &quot;Not Found&quot;,
+  &quot;source&quot;: &quot;jira&quot;
+}</pre></details></li></ul></td></tr><tr><td>1</td><td><strong>Requirements</strong><div class='muted'>Clarify and capture functional and non-functional requirements.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T16:38:52+00:00</div><div></div></td><td class='muted'>2026-12-08T10:42:14+00:00<br>2026-12-08T10:42:27+00:00</td><td><ul><li><a href="docs/01-requirements.md">artifacts/docs/01-requirements.md</a><details><summary>preview</summary><pre># 01 Requirements: EPMCDMETST-74029
+
+Source: [EPMCDMETST-74029](https://jiraeu.epam.com/browse/EPMCDMETST-74029), approved in Phase 0.
+
+## Summary
+
+Traveler can filter accommodation search results by amenities (Free WiFi, Breakfast included) and property type (Hotel, Villa). Filters are multi-select and combine as described below.
+
+## Functional requirements
+
+- FR-1: Filters appear on the accommodation search results page.
+- FR-2: Amenity group offers &quot;Free WiFi&quot; and &quot;Breakfast included&quot;.
+- FR-3: Property type group offers &quot;Hotel&quot; and &quot;Villa&quot;.
+- FR-4: Selecting one or more filters shows only matching properties.
+- FR-5: Within a group, logic is OR (Hotel OR Villa; Free WiFi OR Breakfast included).
+- FR-6: Across groups, logic is AND (amenity AND property type).
+- FR-7: Deselecting a filter updates results; with no filters, the unfiltered results for the same search are shown.
+- FR-8: When no properties match, show a &quot;No results found&quot; message, keep the selected filters shown, and show a &quot;Clear filters&quot; control.
+- FR-9: &quot;Clear filters&quot; resets all selections and restores unfiltered results for the same search.
+- FR-10: Filter groups are independent: deselecting one group&#x27;s filter does not change the other group&#x27;s selections.
+
+## Non-functional requirements
+
+- NFR-1: Results reflect the selected filters after each change (instant or via apply; observable outcome is what matters).
+- NFR-2: Selected filter state is visible to the traveler at all times on the results page.
+
+## Out of scope
+
+- Price, rating, distance, accessibility, cancellation filters
+- Sorting behavior
+- Saved filters or profile sync
+- Map view behavior
+
+## Assumptions
+
+- Filtering happens on the search results page only.
+- Logic rules in FR-5 and FR-6 are as stated in the story.
+- Exact UI controls (checkbox, chip, apply button) are not specified; the story only fixes observable outcomes.
+
+## Open questions
+
+- Q-1: Does &quot;Clear filters&quot; appear only after no results, or whenever any filter is selected? The story requires it in the no-results case (scenario &quot;No results for selected filters&quot;) and implies it exists generally (&quot;A Clear filters control is available&quot;). Confirm.
+- Q-2: Is the filter change applied instantly or via an explicit apply action? The story allows either.
+- Q-3: How are property types and amenities tagged on each property in the data source? Not stated in the story.
+- Q-4: Is the story&#x27;s acceptance criteria field empty in Jira (reported as &quot;Not Found&quot;)? Criteria exist only in the description, so the description is treated as the source of truth.
+
+## Traceability to acceptance criteria
+
+| Story scenario | Requirement |
+|---|---|
+| Free WiFi only / Breakfast included only | FR-2, FR-4 |
+| Multi-select amenities (OR) | FR-5 |
+| Hotel only / Villa only | FR-3, FR-4 |
+| Multi-select property types (OR) | FR-5 |
+| Amenity AND property type | FR-6 |
+| Multiple amenities with multiple types | FR-5, FR-6 |
+| No results for selected filters | FR-8 |
+| Clear filters after no results | FR-9 |
+| Deselecting a filter updates results | FR-7 |
+| Selected filters independent across groups | FR-10 |
+</pre></details></li></ul></td></tr><tr><td>2</td><td><strong>Architecture</strong><div class='muted'>Propose components, technology choices and data flow.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T16:40:54+00:00</div><div></div></td><td class='muted'>2026-12-08T16:38:52+00:00<br>2026-12-08T16:39:13+00:00</td><td><ul><li><a href="docs/02-architecture.md">artifacts/docs/02-architecture.md</a><details><summary>preview</summary><pre># 02 Architecture: EPMCDMETST-74029
+
+Based on [01-requirements.md](01-requirements.md). The story does not describe an existing system, so this design is a proposal and assumes a web search results page backed by a search API.
+
+## Components
+
+- **Search results page (UI):** renders the results list, the filter panel (Amenities group, Property Type group), the selected-filter state, the &quot;No results found&quot; message, and the &quot;Clear filters&quot; control. Covers FR-1 to FR-3, FR-7 to FR-10.
+- **Filter state store (client):** holds selections per group. Enforces OR within a group and keeps groups independent (FR-5, FR-10). Single source of truth for the UI.
+- **Search API (server):** accepts the search query plus filter parameters and returns matching properties. Applies the AND-across-groups rule (FR-6) and the OR-within-group rule (FR-5).
+- **Property data source:** stores each property&#x27;s amenities and property type. Open question Q-3 in the requirements applies here.
+
+## Technology choices (proposed)
+
+- Client: keep the existing results page framework. Filter state lives in the URL query string so results are shareable and reload-safe.
+- API: a single search endpoint with filter parameters, for example `amenities=wifi,breakfast&amp;types=hotel,villa`.
+- Query logic: `(amenity IN selected) AND (type IN selected)`, with an empty group meaning &quot;no constraint on that group&quot;.
+- Testing: Playwright + Python for the UI scenarios, and API tests for the filter logic.
+
+## Data flow
+
+1. Traveler opens the results page for a search. The client calls the search API with no filters and renders the unfiltered list.
+2. Traveler selects or deselects a filter. The filter state store updates and the client requests results with the new filter parameters.
+3. Search API returns matching properties. The client renders them.
+4. If the result set is empty, the client shows &quot;No results found&quot;, keeps the selected filters visible, and shows &quot;Clear filters&quot;.
+5. &quot;Clear filters&quot; empties the filter state and requests the unfiltered results for the same search.
+
+## Filter rules
+
+| Selection | Result |
+|---|---|
+| No filters | All properties for the search |
+| Free WiFi only | Properties with Free WiFi |
+| Free WiFi + Breakfast | Free WiFi OR Breakfast |
+| Hotel + Villa | Hotel OR Villa |
+| Free WiFi + Hotel | Free WiFi AND Hotel |
+| (Free WiFi OR Breakfast) + (Hotel OR Villa) | Both group rules applied together |
+
+## Non-functional design notes
+
+- Results must reflect selected filters after each change (NFR-1). Use a debounced request or an apply step; Q-2 remains open.
+- Filter state must stay visible on the results page at all times (NFR-2).
+- Filter parameters are validated server-side. Unknown values are rejected, not ignored.
+
+## Decisions
+
+- D-1 (Q-1): &quot;Clear filters&quot; is visible whenever any filter is selected.
+- D-2 (Q-2): Filter changes apply instantly with a debounced request.
+- D-3 (Q-3): Each property has amenity and property-type tags in the data source.
+
+## Risks and gaps
+
+- Out-of-order responses from rapid filter changes must be ignored by the client.
+- Out-of-scope filters and sorting must not change the filter parameter contract, so the parameter format should be extensible.
+</pre></details></li></ul></td></tr><tr><td>3</td><td><strong>Design Review</strong><div class='muted'>Senior-reviewer style risk and gap analysis of the architecture.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T16:41:28+00:00</div><div></div></td><td class='muted'>2026-12-08T16:40:54+00:00<br>2026-12-08T16:41:06+00:00</td><td><ul><li><a href="docs/03-design-review.md">artifacts/docs/03-design-review.md</a><details><summary>preview</summary><pre># 03 Design Review: EPMCDMETST-74029
+
+Reviews [02-architecture.md](02-architecture.md) against [01-requirements.md](01-requirements.md).
+
+## Coverage check
+
+| Requirement | Covered by architecture | Status |
+|---|---|---|
+| FR-1 Filters on results page | UI component | Covered |
+| FR-2, FR-3 Filter options | UI filter panel | Covered |
+| FR-4 Show matching properties only | Search API filter parameters | Covered |
+| FR-5 OR within group | Filter state store and query logic | Covered |
+| FR-6 AND across groups | Query logic | Covered |
+| FR-7 Deselect updates results | Filter state store and request flow | Covered |
+| FR-8 No-results message and Clear filters | UI, data flow step 4 | Covered |
+| FR-9 Clear filters resets | Data flow step 5 | Covered |
+| FR-10 Independent groups | Filter state store | Covered |
+| NFR-1 Results reflect filters | Debounce or apply step | Partly; Q-2 open |
+| NFR-2 Filter state visible | URL query string and UI | Covered |
+
+## Findings
+
+- **High: Q-3 unresolved.** The design depends on each property having amenity and type tags. If the data source lacks either tag, FR-4 to FR-6 cannot be met. Owner must confirm the data source before implementation.
+- **High: empty group semantics.** The query rule says an empty group means &quot;no constraint&quot;. This matches the story&#x27;s scenarios but is not stated in the story. Add an explicit test.
+- **Medium: Q-1 unresolved.** Clear filters visibility is assumed to be always-on when a filter is selected. Confirm before the UI is built.
+- **Medium: Q-2 unresolved.** Instant vs apply changes the request flow and the race-condition handling. The design should pick one.
+- **Medium: stale responses.** Rapid filter changes can return out-of-order responses. The client must ignore responses for superseded filter states.
+- **Low: parameter validation.** Server rejects unknown values (per architecture). Define the error response format.
+- **Low: extensibility.** The parameter format must accept out-of-scope filters later without a breaking change.
+
+## Recommendations
+
+1. Confirm Q-3 with the data owner before Phase 4.
+2. Decide Q-1 and Q-2 and record the decisions in the architecture file.
+3. Add test cases for empty group, deselecting the last filter in a group, and out-of-order responses.
+4. Define the API error contract for invalid filter values.
+
+## Verdict
+
+Architecture is sound for the stated scope, but Phase 4 should not start until Q-3 is confirmed and Q-1 and Q-2 are decided.
+</pre></details></li></ul></td></tr><tr><td>4</td><td><strong>Implementation Planning</strong><div class='muted'>Prioritised, dependency-ordered task breakdown.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T16:44:54+00:00</div><div></div></td><td class='muted'>2026-12-08T16:44:26+00:00<br>2026-12-08T16:44:38+00:00</td><td><ul><li><a href="docs/04-impl-plan.md">artifacts/docs/04-impl-plan.md</a><details><summary>preview</summary><pre># 04 Implementation Plan: EPMCDMETST-74029
+
+Based on [02-architecture.md](02-architecture.md), with decisions D-1 to D-3 and the review in [03-design-review.md](03-design-review.md).
+
+## Task breakdown
+
+Ordered by dependency. Each task has a clear done condition.
+
+| # | Task | Depends on | Done when |
+|---|---|---|---|
+| T1 | Define filter parameter contract (`amenities`, `types`) and validation rules | none | Contract documented; unknown values produce a 400 error with a defined body |
+| T2 | Implement query logic: OR within group, AND across groups, empty group means no constraint | T1 | Unit tests pass for all rows of the filter-rules table in the architecture |
+| T3 | Expose search API with filter parameters | T2 | API tests for no filters, single filter, multi-select, combined groups, no results, invalid input |
+| T4 | Filter state store on the client; filter state kept in URL query string | T1 | Store unit tests: OR within group, independent groups, deselect last filter in a group |
+| T5 | Filter panel UI (Amenities and Property Type groups) | T4 | Filters render with correct labels; selection state matches store |
+| T6 | Debounced request flow with stale-response guard | T3, T4 | Only the latest filter state renders; out-of-order responses are ignored |
+| T7 | No-results state: message, selected filters still shown, &quot;Clear filters&quot; visible | T5, T6 | Matches FR-8 |
+| T8 | Clear filters resets state and restores unfiltered results for the same search | T7 | Matches FR-9 |
+| T9 | Playwright + Python UI tests for every story scenario | T5 to T8 | All 13 Gherkin scenarios from the story pass |
+| T10 | Regression check of existing search results behavior with no filters | T3, T6 | Unfiltered results unchanged |
+
+## Priority
+
+- P1 (blocking): T1, T2, T3, T4
+- P2 (core UI): T5, T6, T7, T8
+- P3 (verification): T9, T10
+
+## Dependency order
+
+T1 → T2 → T3 → T6 (needs T4 too)
+T1 → T4 → T5 → T7 → T8
+T3, T6, T8 → T9 → T10
+
+## Risks for implementation
+
+- Data source tags (D-3) must be verified against real records before T2 is merged. Confirm with the data owner.
+- Stale-response handling (T6) is easy to miss and causes flaky UI tests. Add an explicit test for it.
+- Query string sync (T4) must not reset filters on page reload when the URL is valid.
+
+## Out of scope
+
+Price, rating, distance, accessibility, cancellation filters; sorting; saved filters; map view.
+</pre></details></li></ul></td></tr><tr><td>5</td><td><strong>Implementation</strong><div class='muted'>Implement the approved plan with unit tests.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T16:47:29+00:00</div><div></div></td><td class='muted'>2026-12-08T16:44:54+00:00<br>2026-12-08T16:46:44+00:00</td><td><ul><li><a href="docs/05-implementation-summary.md">artifacts/docs/05-implementation-summary.md</a><details><summary>preview</summary><pre># 05 Implementation Summary: EPMCDMETST-74029
+
+Implements [04-impl-plan.md](04-impl-plan.md) tasks T1 to T4 and the server and client parts of T5 to T8. Playwright UI tests (T9) and regression check (T10) are left for later phases.
+
+## Files
+
+- [app/filters.py](../../app/filters.py): parameter parsing and validation (T1), filter logic (T2)
+- [app/server.py](../../app/server.py): `GET /api/search` with 400 on unknown values, page serving (T3)
+- [app/static/app.js](../../app/static/app.js): filter state in URL, debounced requests, stale-response guard, no-results and Clear filters behavior (T4, T6, T7, T8)
+- [app/static/index.html](../../app/static/index.html): filter panel and results (T5)
+- [app/data.py](../../app/data.py): sample property data (see note below)
+- [tests/test_filters.py](../../tests/test_filters.py), [tests/test_api.py](../../tests/test_api.py): unit and API tests
+- [requirements.txt](../../requirements.txt): Flask and pytest
+
+## Test results
+
+- `python -m pytest -q`: 16 passed.
+- Covered: no filters, single amenity, OR within each group, AND across groups, combined groups, no-results, unknown values rejected (400), page served.
+
+## Decisions applied
+
+- D-1: Clear filters is shown whenever any filter is selected (client `renderControls`).
+- D-2: Instant updates with a 250 ms debounce.
+- D-3: Sample data carries both amenity and type tags for every property.
+
+## Known gaps
+
+- `app/data.py` is sample data. The real data source must replace it.
+- The client JavaScript is not covered by automated tests yet. Playwright tests are planned in Phase 9.
+- The stale-response guard (T6) is implemented but not yet tested.
+- Out-of-scope filters are not implemented.
+</pre></details></li></ul></td></tr><tr><td>6</td><td><strong>Code Review</strong><div class='muted'>Structured peer review against the review checklist.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T16:48:16+00:00</div><div></div></td><td class='muted'>2026-12-08T16:47:30+00:00<br>2026-12-08T16:47:57+00:00</td><td><ul><li><a href="docs/06-code-review.md">artifacts/docs/06-code-review.md</a><details><summary>preview</summary><pre># 06 Code Review: EPMCDMETST-74029
+
+Reviewed against [04-impl-plan.md](04-impl-plan.md) and [05-implementation-summary.md](05-implementation-summary.md).
+
+## Files reviewed
+
+- app/filters.py
+- app/server.py
+- app/data.py
+- app/static/app.js, app/static/index.html, app/static/styles.css
+- tests/test_filters.py, tests/test_api.py
+
+## Checklist
+
+| Check | Result | Notes |
+|---|---|---|
+| Matches approved plan (T1 to T8) | Pass | All planned server and client items present |
+| Filter rules match architecture table | Pass | OR within group, AND across groups, empty group means no constraint |
+| Input validation rejects unknown values | Pass | 400 with error message |
+| Output escaping (XSS) | Pass | Client uses `textContent`, not `innerHTML`, for property data |
+| Tests cover story scenarios at unit/API level | Pass | 16 tests pass |
+| Client code has test coverage | Gap | No automated test for app.js (deferred to Phase 9) |
+| Error handling in client | Finding | See F-1 |
+| Dev-only settings | Finding | See F-2 |
+
+## Findings
+
+- **F-1 (Medium, fixed): unhandled network failure in client.** `fetchResults()` in [app/static/app.js](../../app/static/app.js) awaited `fetch` without a `try/catch`. Fixed: the call is wrapped, shows &quot;Could not load results&quot;, and keeps the stale-response check.
+- **F-2 (Low): debug mode in entry point.** [app/server.py](../../app/server.py) runs `create_app().run(debug=True)`. Acceptable for local development. Must not be used for any shared environment.
+- **F-3 (Low): stale-response test missing.** The guard in `fetchResults()` is correct on reading, but no test proves it. Covered by the Phase 9 Playwright work.
+- **F-4 (Info): sample data.** [app/data.py](../../app/data.py) is sample data. Must be replaced before release (see D-3).
+
+## Verdict
+
+Approve with one required change: F-1. The rest can be carried into later phases.
+</pre></details></li></ul></td></tr><tr><td>7</td><td><strong>Verification</strong><div class='muted'>Run unit and integration tests and check document quality.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T16:48:59+00:00</div><div></div></td><td class='muted'>2026-12-08T16:48:16+00:00<br>2026-12-08T16:48:39+00:00</td><td><ul><li><a href="docs/07-verification-report.md">artifacts/docs/07-verification-report.md</a><details><summary>preview</summary><pre># 07 Verification Report: EPMCDMETST-74029
+
+Covers the implementation in [05-implementation-summary.md](05-implementation-summary.md).
+
+## Test run
+
+Command: `python -m pytest -v`
+Result: 16 passed, 0 failed, 0 skipped (Python 3.12.10, pytest 9.2.0).
+
+| Area | Tests | Result |
+|---|---|---|
+| API: unfiltered search | 1 | Pass |
+| API: combined groups | 1 | Pass |
+| API: no results | 1 | Pass |
+| API: unknown value returns 400 | 1 | Pass |
+| API: page served | 1 | Pass |
+| Filter logic: unfiltered, single amenity | 2 | Pass |
+| Filter logic: OR within group | 2 | Pass |
+| Filter logic: AND across groups | 1 | Pass |
+| Filter logic: multiple amenities and types | 1 | Pass |
+| Filter logic: no match | 1 | Pass |
+| Parsing: split, empty, rejects unknown | 4 | Pass |
+
+## Requirement coverage
+
+| Requirement | Verified by | Status |
+|---|---|---|
+| FR-2, FR-3 filter options | test_index_serves_page (page contains Clear filters only), UI not tested | Partial |
+| FR-4 show matching properties only | test_single_amenity, test_search_combines_groups | Pass |
+| FR-5 OR within group | test_amenities_are_or_within_group, test_types_are_or_within_group | Pass |
+| FR-6 AND across groups | test_amenity_and_type_are_and_across_groups | Pass |
+| FR-8 no-results state | test_search_no_results_returns_zero (API only) | Partial |
+| FR-7, FR-9, FR-10 client behavior | Not automated | Gap, Phase 9 |
+| NFR-1 results reflect filters | Not automated | Gap, Phase 9 |
+
+## Gaps
+
+- The client script (`app/static/app.js`) has no automated test. Clear filters, debounce, stale-response handling, and the no-results message are verified only by reading the code.
+- The 13 Gherkin scenarios from the story are not all executable yet. Logic scenarios are covered by API and unit tests; UI scenarios need Playwright (Phase 9).
+- Node is not installed, so the JavaScript was not syntax-checked.
+
+## Document quality check
+
+- All Phase 0 to Phase 6 artifacts were reviewed for consistency. Requirement IDs (FR-1 to FR-10, NFR-1 to NFR-2) and decisions (D-1 to D-3) are used consistently across the architecture, plan, and review documents.
+- Open question Q-4 (acceptance criteria field) is still listed in the requirements; it does not affect the implementation.
+
+## Verdict
+
+Pass for backend logic and API. Client behavior is unverified by automation and is carried to Phase 9.
+</pre></details></li></ul></td></tr><tr><td>8</td><td><strong>Manual Test Cases</strong><div class='muted'>Generate manual test cases traced to acceptance criteria.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T16:49:42+00:00</div><div></div></td><td class='muted'>2026-12-08T16:48:59+00:00<br>2026-12-08T16:49:13+00:00</td><td><ul><li><a href="docs/08-manual-test-cases.md">artifacts/docs/08-manual-test-cases.md</a><details><summary>preview</summary><pre># 08 Manual Test Cases: EPMCDMETST-74029
+
+Traced to the 13 Gherkin scenarios in the story (see [01-requirements.md](01-requirements.md), traceability table).
+
+Preconditions for all cases: the traveler is on the accommodation search results page and the results list contains at least one property.
+
+| ID | Scenario | Steps | Expected result | Requirement |
+|---|---|---|---|---|
+| TC-01 | Filter by amenity: Free WiFi only | 1. Make sure no filters are selected. 2. Select &quot;Free WiFi&quot;. | Only properties offering Free WiFi are shown. &quot;Free WiFi&quot; shows as selected. | FR-2, FR-4 |
+| TC-02 | Filter by amenity: Breakfast included only | 1. Make sure no filters are selected. 2. Select &quot;Breakfast included&quot;. | Only properties offering breakfast are shown. &quot;Breakfast included&quot; shows as selected. | FR-2, FR-4 |
+| TC-03 | Multi-select amenities (OR) | 1. Select &quot;Free WiFi&quot;. 2. Select &quot;Breakfast included&quot;. | Properties offering Free WiFi OR breakfast are shown. Both show as selected. | FR-5 |
+| TC-04 | Filter by property type: Hotel only | 1. Make sure no filters are selected. 2. Select &quot;Hotel&quot;. | Only Hotel properties are shown. &quot;Hotel&quot; shows as selected. | FR-3, FR-4 |
+| TC-05 | Filter by property type: Villa only | 1. Make sure no filters are selected. 2. Select &quot;Villa&quot;. | Only Villa properties are shown. &quot;Villa&quot; shows as selected. | FR-3, FR-4 |
+| TC-06 | Multi-select property types (OR) | 1. Select &quot;Hotel&quot;. 2. Select &quot;Villa&quot;. | Hotel OR Villa properties are shown. Both show as selected. | FR-5 |
+| TC-07 | Amenity AND property type | 1. Select &quot;Free WiFi&quot;. 2. Select &quot;Hotel&quot;. | Only properties with Free WiFi AND type Hotel are shown. Both show as selected. | FR-6 |
+| TC-08 | Multiple amenities with multiple types | 1. Select &quot;Free WiFi&quot;. 2. Select &quot;Breakfast included&quot;. 3. Select &quot;Hotel&quot;. 4. Select &quot;Villa&quot;. | Only properties that (offer Free WiFi OR breakfast) AND (are Hotel OR Villa) are shown. All four show as selected. | FR-5, FR-6 |
+| TC-09 | No results for selected filters | 1. Select a combination that matches no property. | &quot;No results found&quot; is shown. Results list is empty. Selected filters stay selected. &quot;Clear filters&quot; is visible. | FR-8 |
+| TC-10 | Clear filters after no results | 1. Reach the state in TC-09. 2. Click &quot;Clear filters&quot;. | No filters are selected. Results return to the unfiltered list for the same search. | FR-9 |
+| TC-11 | Deselecting a filter updates results | 1. Select &quot;Free WiFi&quot;. 2. Deselect &quot;Free WiFi&quot;. | Results return to the unfiltered list for the same search. &quot;Free WiFi&quot; shows as not selected. | FR-7 |
+| TC-12 | Filter groups are independent | 1. Select &quot;Free WiFi&quot;. 2. Select &quot;Villa&quot;. 3. Deselect &quot;Villa&quot;. | &quot;Free WiFi&quot; stays selected. Results show only properties offering Free WiFi. | FR-10 |
+| TC-13 | Clear filters visibility (decision D-1) | 1. Select any one filter. 2. Deselect it. 3. Select a filter again. | &quot;Clear filters&quot; is visible whenever at least one filter is selected, and hidden when none is selected. | D-1 |
+
+## Additional cases from the design
+
+| ID | Scenario | Steps | Expected result | Requirement |
+|---|---|---|---|---|
+| TC-14 | Rapid filter changes show the latest state | 1. Quickly select and deselect several filters. 2. Wait for results to settle. | Results match the final selection only. No older result replaces newer results. | Stale-response guard (T6) |
+| TC-15 | Filter state survives reload | 1. Select &quot;Hotel&quot; and &quot;Free WiFi&quot;. 2. Reload the page. | The same filters are selected and the results match them. | NFR-2, D-2 |
+| TC-16 | Network failure | 1. Stop the server. 2. Change a filter. | &quot;Could not load results&quot; message is shown. | F-1 fix |
+| TC-17 | Results update instantly | 1. Select a filter. | Results update after a short pause (about 250 ms), with no apply button. | NFR-1, D-2 |
+
+## Execution notes
+
+- Record the actual result, pass or fail, and the tester name for each case.
+- Automate TC-01 to TC-13 in Phase 9 with Playwright.
+</pre></details></li></ul></td></tr><tr><td>9</td><td><strong>Automation Scripts (Playwright + Python)</strong><div class='muted'>Generate and run Playwright pytest automation for the manual test cases.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhilagudepu @ 2026-12-08T17:24:07+00:00</div><div></div></td><td class='muted'>2026-12-08T16:49:42+00:00<br>2026-12-08T16:53:39+00:00</td><td><ul><li><a href="docs/09-automation-report.md">artifacts/docs/09-automation-report.md</a><details><summary>preview</summary><pre># 09 Automation Report: EPMCDMETST-74029
+
+Automates the cases in [08-manual-test-cases.md](08-manual-test-cases.md) with Playwright (Python) and pytest.
+
+## Setup
+
+- Added `playwright` and `pytest-playwright` to the venv and to [requirements.txt](../../requirements.txt).
+- Installed Chromium with `python -m playwright install chromium`.
+
+## Test file
+
+- [tests/test_ui.py](../../tests/test_ui.py): 17 tests.
+- Each test starts the Flask app on a random local port (`LiveServer`). The no-results cases use a one-property dataset; all other cases use `app/data.py`.
+
+## Mapping
+
+| Manual case | Automated test | Result |
+|---|---|---|
+| TC-01 Free WiFi | test_tc01_free_wifi_only | Pass |
+| TC-02 Breakfast | test_tc02_breakfast_only | Pass |
+| TC-03 Amenities OR | test_tc03_multiple_amenities_or | Pass |
+| TC-04 Hotel | test_tc04_hotel_only | Pass |
+| TC-05 Villa | test_tc05_villa_only | Pass |
+| TC-06 Types OR | test_tc06_multiple_types_or | Pass |
+| TC-07 Amenity AND type | test_tc07_amenity_and_type | Pass |
+| TC-08 Combined | test_tc08_amenities_and_types_combined | Pass |
+| TC-09 No results | test_tc09_no_results_message | Pass |
+| TC-10 Clear after no results | test_tc10_clear_filters_after_no_results | Pass |
+| TC-11 Deselect | test_tc11_deselect_restores_results | Pass |
+| TC-12 Groups independent | test_tc12_filter_groups_are_independent | Pass |
+| TC-13 Clear button visibility | test_tc13_clear_button_visibility | Pass |
+| TC-14 Stale response ignored | test_tc14_stale_response_is_ignored | Pass |
+| TC-15 Reload keeps filters | test_tc15_filters_survive_reload | Pass |
+| TC-16 Network failure | test_tc16_network_failure_message | Pass |
+| TC-17 No apply button | test_tc17_no_apply_button_results_update_automatically | Pass |
+
+## How the stale-response test works
+
+The first request for `amenities=wifi` is held open. A second filter change (hotel) is answered immediately. The held response is then released with the older data. The test checks that the page still shows the newer result. This covers the `latestRequestId` guard in [app.js](../../app/static/app.js).
+
+## Results
+
+- UI tests: 17 passed, 0 failed (about 10 s).
+- Full suite (`python -m pytest`): 33 passed (16 backend, 17 UI).
+- Warning: `PytestRemovedIn10Warning` about session-scoped fixtures defined as instance methods. It comes from the pytest-playwright plugin, not from project code.
+
+## Gaps
+
+- Tests run in headless Chromium on Windows only.
+- Node is not installed, so the JavaScript was not syntax-checked separately; the UI tests exercise it in the browser.
+- Sample data is still in use (D-3). Tests must be updated when the real data source is added.
+- Q-4 (acceptance criteria field) remains open.
+
+## Verdict
+
+Pass. All 13 Gherkin scenarios, the additional cases, and the stale-response guard are automated and passing.
+</pre></details></li></ul></td></tr><tr><td>10</td><td><strong>Pull Request</strong><div class='muted'>Create the PR with summary, changes, test evidence, limitations and checklist.</div></td><td><span class="badge" style="background:#1e88e5">in progress</span></td><td><span class="badge" style="background:#9e9e9e">not requested</span><div class='muted'></div><div></div></td><td class='muted'>2026-12-08T17:24:07+00:00<br>-</td><td><ul><li>-</li></ul></td></tr>
+</table>
+<h2>Audit trail</h2>
+<table>
+<tr><th>Timestamp (UTC)</th><th>Phase</th><th>Event</th><th>By</th><th>Details</th></tr>
+<tr><td>2026-12-08T17:24:07+00:00</td><td>10</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T17:24:07+00:00</td><td>9</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T16:53:39+00:00</td><td>9</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:49:42+00:00</td><td>9</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:49:42+00:00</td><td>8</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T16:49:13+00:00</td><td>8</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:48:59+00:00</td><td>8</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:48:59+00:00</td><td>7</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T16:48:39+00:00</td><td>7</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:48:16+00:00</td><td>7</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:48:16+00:00</td><td>6</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T16:47:57+00:00</td><td>6</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:47:30+00:00</td><td>6</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:47:29+00:00</td><td>5</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T16:46:44+00:00</td><td>5</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:44:54+00:00</td><td>5</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:44:54+00:00</td><td>4</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T16:44:38+00:00</td><td>4</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:44:26+00:00</td><td>4</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:41:28+00:00</td><td>3</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T16:41:06+00:00</td><td>3</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:40:54+00:00</td><td>3</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:40:54+00:00</td><td>2</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T16:39:13+00:00</td><td>2</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:38:52+00:00</td><td>2</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T16:38:52+00:00</td><td>1</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T10:42:27+00:00</td><td>1</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T10:42:14+00:00</td><td>1</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-08T10:42:06+00:00</td><td>0</td><td>approved</td><td>Akhilagudepu</td><td></td></tr><tr><td>2026-12-08T10:39:45+00:00</td><td>0</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-08T10:39:37+00:00</td><td>0</td><td>user story read</td><td>agent</td><td>source=jira</td></tr><tr><td>2026-12-08T09:53:11+00:00</td><td>0</td><td>started</td><td>agent</td><td></td></tr>
+</table>
+</body>
+</html>
