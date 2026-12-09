@@ -1,7 +1,8 @@
 """Filter rules for accommodation search (EPMCDMETST-74029)."""
 
-AMENITY_OPTIONS = {"wifi": "Free WiFi", "breakfast": "Breakfast included"}
-TYPE_OPTIONS = {"hotel": "Hotel", "villa": "Villa"}
+# "internet" is a separate tag until Q-5 is answered (D-4).
+AMENITY_OPTIONS = {"wifi": "Free WiFi", "breakfast": "Breakfast included", "internet": "Internet included"}
+TYPE_OPTIONS = {"hotel": "Hotel", "villa": "Villa", "building": "Building"}
 
 
 def parse_filters(amenities_param: str | None, types_param: str | None) -> tuple[set[str], set[str]]:

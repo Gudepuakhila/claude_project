@@ -4,40 +4,34 @@ Covers the implementation in [05-implementation-summary.md](05-implementation-su
 
 ## Test run
 
-Command: `python -m pytest -v`
-Result: 16 passed, 0 failed, 0 skipped (Python 3.12.10, pytest 9.2.0).
+Command: `py -m pytest -v`
+Result: 51 passed, 0 failed, 0 errors, 0 skipped, 1 warning (duration 14.86s). Python 3.12, pytest 9.2.0, Playwright chromium.
 
 | Area | Tests | Result |
 |---|---|---|
-| API: unfiltered search | 1 | Pass |
-| API: combined groups | 1 | Pass |
-| API: no results | 1 | Pass |
-| API: unknown value returns 400 | 1 | Pass |
-| API: page served | 1 | Pass |
-| Filter logic: unfiltered, single amenity | 2 | Pass |
-| Filter logic: OR within group | 2 | Pass |
-| Filter logic: AND across groups | 1 | Pass |
-| Filter logic: multiple amenities and types | 1 | Pass |
-| Filter logic: no match | 1 | Pass |
-| Parsing: split, empty, rejects unknown | 4 | Pass |
+| Unit and API (`test_filters.py`, `test_api.py`) | 21 | Pass |
+| UI, story TC-01 to TC-20 (`test_ui.py`) | 20 | Pass |
+| UI, scenarios pos01 to pos04 and neg01 to neg06 (`test_ui_scenarios.py`) | 10 | Pass |
+
+Warning: `PytestRemovedIn10Warning` on session-scoped fixtures defined as instance methods in [tests/test_ui.py](../../tests/test_ui.py). Not a failure; tracked as F-7 in the code review.
 
 ## Requirement coverage
 
 | Requirement | Verified by | Status |
 |---|---|---|
-| FR-2, FR-3 filter options | test_index_serves_page (page contains Clear filters only), UI not tested | Partial |
-| FR-4 show matching properties only | test_single_amenity, test_search_combines_groups | Pass |
-| FR-5 OR within group | test_amenities_are_or_within_group, test_types_are_or_within_group | Pass |
-| FR-6 AND across groups | test_amenity_and_type_are_and_across_groups | Pass |
-| FR-8 no-results state | test_search_no_results_returns_zero (API only) | Partial |
-| FR-7, FR-9, FR-10 client behavior | Not automated | Gap, Phase 9 |
-| NFR-1 results reflect filters | Not automated | Gap, Phase 9 |
+| FR-2, FR-3 filter options (incl. Internet and Building) | test_parse_filters_accepts_new_values, UI TC-01 to TC-20 | Pass |
+| FR-4 show matching properties only | test_single_amenity, test_search_combines_groups, TC-18 to TC-20 | Pass |
+| FR-5 OR within group | test_amenities_are_or_within_group, test_building_type_uses_or_rule, TC-18 to TC-20 | Pass |
+| FR-6 AND across groups | test_amenity_and_type_are_and_across_groups, test_internet_and_building_combine_across_groups | Pass |
+| FR-7, FR-9, FR-10 client behavior (Clear filters, debounce, stale responses) | UI TC-01 to TC-17, TC-14 (stale response) | Pass |
+| FR-8 no-results state | test_search_no_results_returns_zero, UI no-results scenarios | Pass |
+| NFR-1 results reflect filters | UI scenarios pos01 to pos04, neg01 to neg06 | Pass |
 
 ## Gaps
 
-- The client script (`app/static/app.js`) has no automated test. Clear filters, debounce, stale-response handling, and the no-results message are verified only by reading the code.
-- The 13 Gherkin scenarios from the story are not all executable yet. Logic scenarios are covered by API and unit tests; UI scenarios need Playwright (Phase 9).
-- Node is not installed, so the JavaScript was not syntax-checked.
+- The Jira Gherkin scenarios do not yet cover Internet included or Building. Their behaviour is covered by TC-18 to TC-20 (confirmed by the user as Q-6).
+- Sample data only (D-3). Data-source tag verification (Q-3) remains open.
+- Jira summary title is stale (lists only Free WiFi, Breakfast; Hotel, Villa). Doc-only issue, no code impact.
 
 ## Document quality check
 
@@ -46,4 +40,4 @@ Result: 16 passed, 0 failed, 0 skipped (Python 3.12.10, pytest 9.2.0).
 
 ## Verdict
 
-Pass for backend logic and API. Client behavior is unverified by automation and is carried to Phase 9.
+Pass. All 51 tests pass across unit, API, and UI layers, and every functional requirement has at least one passing automated check. Open items are Q-3 (data source tags) and the stale Jira title; neither blocks the pull request.

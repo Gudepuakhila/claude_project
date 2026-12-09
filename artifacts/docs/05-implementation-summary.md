@@ -1,6 +1,6 @@
 # 05 Implementation Summary: EPMCDMETST-74029
 
-Implements [04-impl-plan.md](04-impl-plan.md) tasks T1 to T4 and the server and client parts of T5 to T8. Playwright UI tests (T9) and regression check (T10) are left for later phases.
+Implements [04-impl-plan.md](04-impl-plan.md) tasks T1 to T8 (server and client). Adds Internet included and Building. Q-5 confirmed: Internet included is a separate amenity (D-4). Q-6 confirmed: Internet included and Building get their own UI scenarios (T9). Regression check (T10) is left for later.
 
 ## Files
 
@@ -11,11 +11,15 @@ Implements [04-impl-plan.md](04-impl-plan.md) tasks T1 to T4 and the server and 
 - [app/data.py](../../app/data.py): sample property data (see note below)
 - [tests/test_filters.py](../../tests/test_filters.py), [tests/test_api.py](../../tests/test_api.py): unit and API tests
 - [requirements.txt](../../requirements.txt): Flask and pytest
+- Internet included (`internet`) and Building (`building`) added to filter options, data, UI, and labels; `app/data.py` has a new sample property "Riverside Apartments" for these.
+- [tests/test_ui.py](../../tests/test_ui.py), [tests/test_ui_scenarios.py](../../tests/test_ui_scenarios.py): "Riverside Apartments" added to the all-results list.
+- [tests/test_ui.py](../../tests/test_ui.py): TC-18 (Internet included only), TC-19 (Building only), TC-20 (Internet included and Building combined).
 
 ## Test results
 
-- `python -m pytest -q`: 16 passed.
-- Covered: no filters, single amenity, OR within each group, AND across groups, combined groups, no-results, unknown values rejected (400), page served.
+- `py -m pytest tests/test_filters.py tests/test_api.py -q`: 21 passed.
+- `py -m pytest tests/test_ui.py tests/test_ui_scenarios.py`: 30 passed (chromium), 1 warning (pytest-playwright fixture deprecation, not a test failure).
+- `py -m pytest tests -q`: 51 passed, 0 failed.
 
 ## Decisions applied
 
@@ -29,3 +33,5 @@ Implements [04-impl-plan.md](04-impl-plan.md) tasks T1 to T4 and the server and 
 - The client JavaScript is not covered by automated tests yet. Playwright tests are planned in Phase 9.
 - The stale-response guard (T6) is implemented but not yet tested.
 - Out-of-scope filters are not implemented.
+- Q-5 and Q-6 are confirmed by the human. The Gherkin scenarios in the Jira story do not yet cover Internet included or Building; the UI tests TC-18 to TC-20 do.
+- Jira title still lists the old options.

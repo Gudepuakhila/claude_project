@@ -23,7 +23,7 @@ def test_amenities_are_or_within_group():
 
 def test_types_are_or_within_group():
     result = names(apply_filters(PROPERTIES, set(), {"hotel", "villa"}))
-    assert result == {p["name"] for p in PROPERTIES}
+    assert result == {p["name"] for p in PROPERTIES if p["type"] in {"hotel", "villa"}}
 
 
 def test_amenity_and_type_are_and_across_groups():
@@ -52,3 +52,22 @@ def test_parse_filters_empty_is_no_constraint():
 def test_parse_filters_rejects_unknown(amenities, types):
     with pytest.raises(ValueError):
         parse_filters(amenities, types)
+
+
+def test_internet_is_separate_from_wifi():
+    assert names(apply_filters(PROPERTIES, {"internet"}, set())) == {"Riverside Apartments"}
+
+
+def test_building_type_uses_or_rule():
+    assert names(apply_filters(PROPERTIES, set(), {"building", "hotel"})) == {
+        "Riverside Apartments", "Harbour Hotel", "Old Town Inn", "Central Lodge",
+    }
+
+
+def test_internet_and_building_combine_across_groups():
+    assert names(apply_filters(PROPERTIES, {"internet"}, {"building"})) == {"Riverside Apartments"}
+    assert names(apply_filters(PROPERTIES, {"internet"}, {"hotel"})) == set()
+
+
+def test_parse_filters_accepts_new_values():
+    assert parse_filters("internet", "building") == ({"internet"}, {"building"})

@@ -1,6 +1,6 @@
 ## Summary
 
-Adds amenity and property-type filters to the accommodation search for story EPMCDMETST-74029. Filters are OR within a group and AND across groups, and their state is kept in the URL. The change includes a Flask JSON search API, a filter-aware client, unit and API tests, and Playwright UI tests for all 13 Gherkin scenarios and the additional design cases.
+Adds amenity and property-type filters to the accommodation search for story EPMCDMETST-74029. Filters are OR within a group and AND across groups, and their state is kept in the URL. The change includes a Flask JSON search API, a filter-aware client, unit, API and Playwright UI tests for all Gherkin scenarios, Internet included and Building (Q-5, Q-6), and manual cases TC-01 to TC-26.
 
 ## Changes Made
 
@@ -8,8 +8,8 @@ Adds amenity and property-type filters to the accommodation search for story EPM
 - `app/server.py`: Flask app and `/api/search` endpoint (new).
 - `app/data.py`: sample property data, to be replaced by the real source (new).
 - `app/static/index.html`, `app/static/app.js`, `app/static/styles.css`: filter UI and client state (new).
-- `tests/test_filters.py`, `tests/test_api.py`: unit and API tests (new).
-- `tests/test_ui.py`: Playwright UI tests (new).
+- `tests/test_filters.py`, `tests/test_api.py`: unit and API tests, including TC-21 to TC-26 (new).
+- `tests/test_ui.py`, `tests/test_ui_scenarios.py`: Playwright UI tests for TC-01 to TC-20 and scenarios pos01 to pos04, neg01 to neg06 (new).
 - `sdlc/` (CLI, Jira client, report, PR): delivery workflow tooling. `sdlc/pr.py` now raises GitLab merge requests.
 - `.gitlab-ci.yml`: test pipeline for merge requests and pushes (new).
 - `requirements.txt`: added `requests`, `playwright`, `pytest-playwright`.
@@ -17,9 +17,9 @@ Adds amenity and property-type filters to the accommodation search for story EPM
 
 ## Test Evidence
 
-- `python -m pytest`: 33 passed, 1 warning (`PytestRemovedIn10Warning` from the pytest-playwright plugin).
-  - Backend and API: 16 passed.
-  - UI (Playwright, headless Chromium): 17 passed in about 10 s.
+- `py -m pytest -v`: 57 passed, 0 failed, 1 warning (`PytestRemovedIn10Warning` from the pytest-playwright plugin).
+  - Unit and API: 27 passed.
+  - UI (Playwright, headless Chromium): 30 passed.
 - CI run: not yet executed. Link to the pipeline will be added after the first push.
 
 ## Known Limitations

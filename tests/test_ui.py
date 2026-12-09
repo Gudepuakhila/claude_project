@@ -32,7 +32,7 @@ def empty_server():
     srv.stop()
 
 
-ALL = ["Central Lodge", "Harbour Hotel", "Hillside Villa", "Lakeview Retreat", "Old Town Inn", "Seaside Villa"]
+ALL = ["Central Lodge", "Harbour Hotel", "Hillside Villa", "Lakeview Retreat", "Old Town Inn", "Riverside Apartments", "Seaside Villa"]
 
 
 def check(page, group, value):
@@ -203,3 +203,22 @@ def test_tc17_no_apply_button_results_update_automatically(page, server):
     expect(page.locator("button")).to_have_count(1)
     check(page, "amenities", "breakfast")
     expect_names(page, ["Harbour Hotel", "Hillside Villa", "Old Town Inn"])
+
+
+def test_tc18_internet_included_only(page, server):
+    open_page(page, server.url)
+    check(page, "amenities", "internet")
+    expect_names(page, ["Riverside Apartments"])
+
+
+def test_tc19_building_only(page, server):
+    open_page(page, server.url)
+    check(page, "types", "building")
+    expect_names(page, ["Riverside Apartments"])
+
+
+def test_tc20_internet_and_building_combined(page, server):
+    open_page(page, server.url)
+    check(page, "amenities", "internet")
+    check(page, "types", "building")
+    expect_names(page, ["Riverside Apartments"])

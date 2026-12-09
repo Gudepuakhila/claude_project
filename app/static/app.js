@@ -1,8 +1,8 @@
 // Filter state lives in the URL query string (architecture: state store).
 // Debounced requests; responses for superseded states are ignored.
 const DEBOUNCE_MS = 250;
-const AMENITY_LABELS = { wifi: "Free WiFi", breakfast: "Breakfast included" };
-const TYPE_LABELS = { hotel: "Hotel", villa: "Villa" };
+const AMENITY_LABELS = { wifi: "Free WiFi", breakfast: "Breakfast included", internet: "Internet included" };
+const TYPE_LABELS = { hotel: "Hotel", villa: "Villa", building: "Building" };
 
 const state = { amenities: new Set(), types: new Set() };
 let debounceTimer = null;

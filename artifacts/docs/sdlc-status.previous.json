@@ -1,0 +1,481 @@
+{
+  "pipeline": "Agentic SDLC - Human-in-the-Loop",
+  "story": {
+    "key": "EPMCDMETST-74029",
+    "summary": "Advanced accommodation search filtering by amenities and property type (Free WiFi, Breakfast; Hotel, Villa)",
+    "url": "https://jiraeu.epam.com/browse/EPMCDMETST-74029"
+  },
+  "created_at": "2026-12-08T09:53:11+00:00",
+  "updated_at": "2026-12-09T04:04:25+00:00",
+  "overall_status": "completed",
+  "current_phase": {
+    "id": 10,
+    "name": "Pull Request",
+    "status": "approved"
+  },
+  "phases": [
+    {
+      "id": 0,
+      "key": "jira_intake",
+      "name": "Jira Intake",
+      "description": "Connect to Jira and read the user story.",
+      "status": "approved",
+      "started_at": "2026-12-08T09:53:11+00:00",
+      "completed_at": "2026-12-08T10:39:45+00:00",
+      "artifacts": [
+        "artifacts/docs/00-jira-story.md",
+        "artifacts/docs/jira-story.json"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T10:42:06+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 1,
+      "key": "requirements",
+      "name": "Requirements",
+      "description": "Clarify and capture functional and non-functional requirements.",
+      "status": "approved",
+      "started_at": "2026-12-08T10:42:14+00:00",
+      "completed_at": "2026-12-08T10:42:27+00:00",
+      "artifacts": [
+        "artifacts/docs/01-requirements.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T16:38:52+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 2,
+      "key": "architecture",
+      "name": "Architecture",
+      "description": "Propose components, technology choices and data flow.",
+      "status": "approved",
+      "started_at": "2026-12-08T16:38:52+00:00",
+      "completed_at": "2026-12-08T16:39:13+00:00",
+      "artifacts": [
+        "artifacts/docs/02-architecture.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T16:40:54+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 3,
+      "key": "design_review",
+      "name": "Design Review",
+      "description": "Senior-reviewer style risk and gap analysis of the architecture.",
+      "status": "approved",
+      "started_at": "2026-12-08T16:40:54+00:00",
+      "completed_at": "2026-12-08T16:41:06+00:00",
+      "artifacts": [
+        "artifacts/docs/03-design-review.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T16:41:28+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 4,
+      "key": "implementation_planning",
+      "name": "Implementation Planning",
+      "description": "Prioritised, dependency-ordered task breakdown.",
+      "status": "approved",
+      "started_at": "2026-12-08T16:44:26+00:00",
+      "completed_at": "2026-12-08T16:44:38+00:00",
+      "artifacts": [
+        "artifacts/docs/04-impl-plan.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T16:44:54+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 5,
+      "key": "implementation",
+      "name": "Implementation",
+      "description": "Implement the approved plan with unit tests.",
+      "status": "approved",
+      "started_at": "2026-12-08T16:44:54+00:00",
+      "completed_at": "2026-12-08T16:46:44+00:00",
+      "artifacts": [
+        "artifacts/docs/05-implementation-summary.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T16:47:29+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 6,
+      "key": "code_review",
+      "name": "Code Review",
+      "description": "Structured peer review against the review checklist.",
+      "status": "approved",
+      "started_at": "2026-12-08T16:47:30+00:00",
+      "completed_at": "2026-12-08T16:47:57+00:00",
+      "artifacts": [
+        "artifacts/docs/06-code-review.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T16:48:16+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 7,
+      "key": "verification",
+      "name": "Verification",
+      "description": "Run unit and integration tests and check document quality.",
+      "status": "approved",
+      "started_at": "2026-12-08T16:48:16+00:00",
+      "completed_at": "2026-12-08T16:48:39+00:00",
+      "artifacts": [
+        "artifacts/docs/07-verification-report.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T16:48:59+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 8,
+      "key": "manual_test_cases",
+      "name": "Manual Test Cases",
+      "description": "Generate manual test cases traced to acceptance criteria.",
+      "status": "approved",
+      "started_at": "2026-12-08T16:48:59+00:00",
+      "completed_at": "2026-12-08T16:49:13+00:00",
+      "artifacts": [
+        "artifacts/docs/08-manual-test-cases.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T16:49:42+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 9,
+      "key": "automation_scripts",
+      "name": "Automation Scripts (Playwright + Python)",
+      "description": "Generate and run Playwright pytest automation for the manual test cases.",
+      "status": "approved",
+      "started_at": "2026-12-08T16:49:42+00:00",
+      "completed_at": "2026-12-08T16:53:39+00:00",
+      "artifacts": [
+        "artifacts/docs/09-automation-report.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T17:24:07+00:00",
+        "comments": null
+      }
+    },
+    {
+      "id": 10,
+      "key": "pull_request",
+      "name": "Pull Request",
+      "description": "Create the PR with summary, changes, test evidence, limitations and checklist.",
+      "status": "approved",
+      "started_at": "2026-12-08T17:24:07+00:00",
+      "completed_at": "2026-12-08T18:07:41+00:00",
+      "artifacts": [
+        "artifacts/docs/10-pr-description.md",
+        "CHANGELOG.md"
+      ],
+      "approval": {
+        "required": true,
+        "status": "approved",
+        "approver": "Akhilagudepu",
+        "decided_at": "2026-12-08T18:07:41+00:00",
+        "comments": null
+      }
+    }
+  ],
+  "history": [
+    {
+      "timestamp": "2026-12-08T09:53:11+00:00",
+      "phase": 0,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T10:39:37+00:00",
+      "phase": 0,
+      "event": "user story read",
+      "by": "agent",
+      "details": "source=jira"
+    },
+    {
+      "timestamp": "2026-12-08T10:39:45+00:00",
+      "phase": 0,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T10:42:06+00:00",
+      "phase": 0,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T10:42:14+00:00",
+      "phase": 1,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T10:42:27+00:00",
+      "phase": 1,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:38:52+00:00",
+      "phase": 1,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:38:52+00:00",
+      "phase": 2,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:39:13+00:00",
+      "phase": 2,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:40:54+00:00",
+      "phase": 2,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:40:54+00:00",
+      "phase": 3,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:41:06+00:00",
+      "phase": 3,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:41:28+00:00",
+      "phase": 3,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:44:26+00:00",
+      "phase": 4,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:44:38+00:00",
+      "phase": 4,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:44:54+00:00",
+      "phase": 4,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:44:54+00:00",
+      "phase": 5,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:46:44+00:00",
+      "phase": 5,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:47:29+00:00",
+      "phase": 5,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:47:30+00:00",
+      "phase": 6,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:47:57+00:00",
+      "phase": 6,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:48:16+00:00",
+      "phase": 6,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:48:16+00:00",
+      "phase": 7,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:48:39+00:00",
+      "phase": 7,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:48:59+00:00",
+      "phase": 7,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:48:59+00:00",
+      "phase": 8,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:49:13+00:00",
+      "phase": 8,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:49:42+00:00",
+      "phase": 8,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:49:42+00:00",
+      "phase": 9,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T16:53:39+00:00",
+      "phase": 9,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T17:24:07+00:00",
+      "phase": 9,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T17:24:07+00:00",
+      "phase": 10,
+      "event": "started",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T18:07:31+00:00",
+      "phase": 10,
+      "event": "merge request created",
+      "by": "agent",
+      "details": "https://git.epam.com/akhila_gudepu/claude_capstone_project/-/merge_requests/1"
+    },
+    {
+      "timestamp": "2026-12-08T18:07:41+00:00",
+      "phase": 10,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-08T18:07:41+00:00",
+      "phase": 10,
+      "event": "approved",
+      "by": "Akhilagudepu",
+      "details": null
+    }
+  ],
+  "merge_request": {
+    "url": "https://git.epam.com/akhila_gudepu/claude_capstone_project/-/merge_requests/1",
+    "base": "main",
+    "title": "Add accommodation amenity and property-type filters (EPMCDMETST-74029)"
+  }
+}

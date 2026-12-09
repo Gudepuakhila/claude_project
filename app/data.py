@@ -7,4 +7,5 @@ PROPERTIES = [
     {"id": 4, "name": "Hillside Villa", "type": "villa", "amenities": ["breakfast", "wifi"]},
     {"id": 5, "name": "Central Lodge", "type": "hotel", "amenities": []},
     {"id": 6, "name": "Lakeview Retreat", "type": "villa", "amenities": []},
+    {"id": 7, "name": "Riverside Apartments", "type": "building", "amenities": ["internet"]},
 ]
