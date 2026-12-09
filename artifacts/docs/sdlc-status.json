@@ -6,12 +6,12 @@
     "url": "https://jiraeu.epam.com/browse/EPMCDMETST-74029"
   },
   "created_at": "2026-12-09T04:05:59+00:00",
-  "updated_at": "2026-12-09T04:31:58+00:00",
-  "overall_status": "in_progress",
+  "updated_at": "2026-12-09T05:58:46+00:00",
+  "overall_status": "completed",
   "current_phase": {
     "id": 10,
     "name": "Pull Request",
-    "status": "in_progress"
+    "status": "approved"
   },
   "phases": [
     {
@@ -213,10 +213,13 @@
       "status": "in_progress",
       "started_at": "2026-12-09T04:31:57+00:00",
       "completed_at": null,
-      "artifacts": [],
+      "artifacts": [
+        "artifacts/docs/10-pr-description.md",
+        "CHANGELOG.md"
+      ],
       "approval": {
         "required": true,
-        "status": "not_requested",
+        "status": "pending",
         "approver": null,
         "decided_at": null,
         "comments": null
@@ -446,6 +449,20 @@
       "phase": 10,
       "event": "started",
       "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-09T05:58:38+00:00",
+      "phase": 10,
+      "event": "completed - awaiting human approval",
+      "by": "agent",
+      "details": null
+    },
+    {
+      "timestamp": "2026-12-09T05:58:46+00:00",
+      "phase": 10,
+      "event": "approved",
+      "by": "Akhila Gudepu",
       "details": null
     }
   ]

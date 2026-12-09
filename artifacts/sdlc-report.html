@@ -12,7 +12,7 @@
  .cards { display: flex; gap: 16px; margin: 16px 0; flex-wrap: wrap; }
  .card { border: 1px solid #ddd; border-radius: 8px; padding: 12px 16px; min-width: 180px; }
  .bar { background: #eee; border-radius: 8px; height: 16px; width: 100%; }
- .bar > div { background: #43a047; height: 16px; border-radius: 8px; width: 91%; }
+ .bar > div { background: #43a047; height: 16px; border-radius: 8px; width: 100%; }
  table { border-collapse: collapse; width: 100%; margin-top: 12px; }
  th, td { border: 1px solid #ddd; padding: 8px; vertical-align: top; text-align: left; }
  th { background: #f5f5f5; }
@@ -24,10 +24,10 @@
 <h1>Agentic SDLC Pipeline Report</h1>
 <div class="muted">Story <a href="https://jiraeu.epam.com/browse/EPMCDMETST-74029">EPMCDMETST-74029</a> - Advanced accommodation search filtering by amenities and property type (Free WiFi, Breakfast; Hotel, Villa)</div>
 <div class="cards">
- <div class="card"><div class="muted">Overall status</div><span class="badge" style="background:#1e88e5">in progress</span></div>
- <div class="card"><div class="muted">Current phase</div><strong>10 / 10 - Pull Request</strong><br><span class="badge" style="background:#1e88e5">in progress</span></div>
- <div class="card"><div class="muted">Phases approved</div><strong>10 / 11</strong></div>
- <div class="card"><div class="muted">Last updated (UTC)</div>2026-12-09T04:31:58+00:00</div>
+ <div class="card"><div class="muted">Overall status</div><span class="badge" style="background:#43a047">completed</span></div>
+ <div class="card"><div class="muted">Current phase</div><strong>10 / 10 - Pull Request</strong><br><span class="badge" style="background:#43a047">approved</span></div>
+ <div class="card"><div class="muted">Phases approved</div><strong>11 / 11</strong></div>
+ <div class="card"><div class="muted">Last updated (UTC)</div>2026-12-09T05:58:46+00:00</div>
 </div>
 <div class="bar"><div></div></div>
 <h2>Phases</h2>
@@ -637,12 +637,69 @@ The first request for `amenities=wifi` is held open. A second filter change (hot
 ## Verdict
 
 Pass. All manual cases TC-01 to TC-26 have at least one passing automated test. TC-21 to TC-26 are verified at API level; their UI behaviour is covered by the pos and neg scenarios where listed. The stale-response guard is covered by TC-14.
-</pre></details></li></ul></td></tr><tr><td>10</td><td><strong>Pull Request</strong><div class='muted'>Create the PR with summary, changes, test evidence, limitations and checklist.</div></td><td><span class="badge" style="background:#1e88e5">in progress</span></td><td><span class="badge" style="background:#9e9e9e">not requested</span><div class='muted'></div><div></div></td><td class='muted'>2026-12-09T04:31:57+00:00<br>-</td><td><ul><li>-</li></ul></td></tr>
+</pre></details></li></ul></td></tr><tr><td>10</td><td><strong>Pull Request</strong><div class='muted'>Create the PR with summary, changes, test evidence, limitations and checklist.</div></td><td><span class="badge" style="background:#43a047">approved</span></td><td><span class="badge" style="background:#43a047">approved</span><div class='muted'>Akhila Gudepu @ 2026-12-09T05:58:46+00:00</div><div></div></td><td class='muted'>2026-12-09T04:31:57+00:00<br>2026-12-09T05:58:38+00:00</td><td><ul><li><a href="docs/10-pr-description.md">artifacts/docs/10-pr-description.md</a><details><summary>preview</summary><pre>## Summary
+
+Adds amenity and property-type filters to the accommodation search for story EPMCDMETST-74029. Filters are OR within a group and AND across groups, and their state is kept in the URL. The change includes a Flask JSON search API, a filter-aware client, unit, API and Playwright UI tests for all Gherkin scenarios, Internet included and Building (Q-5, Q-6), and manual cases TC-01 to TC-26.
+
+## Changes Made
+
+- `app/filters.py`: filter parsing and matching logic (new).
+- `app/server.py`: Flask app and `/api/search` endpoint (new).
+- `app/data.py`: sample property data, to be replaced by the real source (new).
+- `app/static/index.html`, `app/static/app.js`, `app/static/styles.css`: filter UI and client state (new).
+- `tests/test_filters.py`, `tests/test_api.py`: unit and API tests, including TC-21 to TC-26 (new).
+- `tests/test_ui.py`, `tests/test_ui_scenarios.py`: Playwright UI tests for TC-01 to TC-20 and scenarios pos01 to pos04, neg01 to neg06 (new).
+- `sdlc/` (CLI, Jira client, report, PR): delivery workflow tooling. `sdlc/pr.py` now raises GitLab merge requests.
+- `.gitlab-ci.yml`: test pipeline for merge requests and pushes (new).
+- `requirements.txt`: added `requests`, `playwright`, `pytest-playwright`.
+- `artifacts/docs/`: phase artifacts 00 to 10.
+
+## Test Evidence
+
+- `py -m pytest -v`: 57 passed, 0 failed, 1 warning (`PytestRemovedIn10Warning` from the pytest-playwright plugin).
+  - Unit and API: 27 passed.
+  - UI (Playwright, headless Chromium): 30 passed.
+- CI run: not yet executed. Link to the pipeline will be added after the first push.
+
+## Known Limitations
+
+- Property data is sample data (D-3). Replace `app/data.py` with the real source.
+- Q-4 (acceptance criteria field): the Jira field reports &quot;Not Found&quot;; criteria are taken from the description as Gherkin.
+- Client JavaScript is not syntax-checked outside the browser (Node is not installed).
+- Tests run on Windows-style local setup; CI image is Linux.
+- Debug mode is enabled in `app/server.py` (F-2) and must be turned off before release.
+- Daily story-board check and boundary value tests are not included in this change.
+
+## Reviewer Checklist
+
+- [ ] Summary and scope match story EPMCDMETST-74029.
+- [ ] Filter rules are correct: OR within a group, AND across groups.
+- [ ] All tests pass in the pipeline.
+- [ ] No secrets or `.env` values are committed.
+- [ ] Known limitations are accepted or tracked.
+- [ ] Debug mode (F-2) is addressed before release.
+- [ ] Phase 9 and Phase 10 approvals are recorded.
+
+## Changelog
+
+- Added amenity and property-type filters to accommodation search (EPMCDMETST-74029).
+</pre></details></li><li><a href="../CHANGELOG.md">CHANGELOG.md</a><details><summary>preview</summary><pre># Changelog
+
+## Unreleased
+
+### Added
+- Amenity filters (Free WiFi, Breakfast included, Internet included) and property-type filters (Hotel, Villa, Building) on accommodation search (EPMCDMETST-74029).
+- Filter rules: OR within a group, AND across groups.
+- Filter state stored in the URL; results update after a short debounce.
+- No-results message and Clear filters action.
+- Test suite: 27 unit and API tests and 30 Playwright UI tests (57 total).
+- GitLab CI test pipeline.
+</pre></details></li></ul></td></tr>
 </table>
 <h2>Audit trail</h2>
 <table>
 <tr><th>Timestamp (UTC)</th><th>Phase</th><th>Event</th><th>By</th><th>Details</th></tr>
-<tr><td>2026-12-09T04:31:57+00:00</td><td>10</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:31:57+00:00</td><td>9</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:31:10+00:00</td><td>9</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:29:34+00:00</td><td>9</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:29:33+00:00</td><td>8</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:28:54+00:00</td><td>8</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:28:20+00:00</td><td>8</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:28:20+00:00</td><td>7</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:27:55+00:00</td><td>7</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:26:41+00:00</td><td>7</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:26:41+00:00</td><td>6</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:26:13+00:00</td><td>6</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:25:36+00:00</td><td>6</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:25:36+00:00</td><td>5</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:25:14+00:00</td><td>5</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:13:45+00:00</td><td>5</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:13:44+00:00</td><td>4</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:13:07+00:00</td><td>4</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:09:21+00:00</td><td>4</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:09:20+00:00</td><td>3</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:08:58+00:00</td><td>3</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:08:34+00:00</td><td>3</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:08:33+00:00</td><td>2</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:08:03+00:00</td><td>2</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:07:50+00:00</td><td>2</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:07:49+00:00</td><td>1</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:07:26+00:00</td><td>1</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:06:43+00:00</td><td>1</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:06:42+00:00</td><td>0</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:06:16+00:00</td><td>0</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:06:00+00:00</td><td>0</td><td>user story read</td><td>agent</td><td>source=jira</td></tr><tr><td>2026-12-09T04:05:59+00:00</td><td>0</td><td>started</td><td>agent</td><td></td></tr>
+<tr><td>2026-12-09T05:58:46+00:00</td><td>10</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T05:58:38+00:00</td><td>10</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:31:57+00:00</td><td>10</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:31:57+00:00</td><td>9</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:31:10+00:00</td><td>9</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:29:34+00:00</td><td>9</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:29:33+00:00</td><td>8</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:28:54+00:00</td><td>8</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:28:20+00:00</td><td>8</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:28:20+00:00</td><td>7</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:27:55+00:00</td><td>7</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:26:41+00:00</td><td>7</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:26:41+00:00</td><td>6</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:26:13+00:00</td><td>6</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:25:36+00:00</td><td>6</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:25:36+00:00</td><td>5</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:25:14+00:00</td><td>5</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:13:45+00:00</td><td>5</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:13:44+00:00</td><td>4</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:13:07+00:00</td><td>4</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:09:21+00:00</td><td>4</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:09:20+00:00</td><td>3</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:08:58+00:00</td><td>3</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:08:34+00:00</td><td>3</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:08:33+00:00</td><td>2</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:08:03+00:00</td><td>2</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:07:50+00:00</td><td>2</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:07:49+00:00</td><td>1</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:07:26+00:00</td><td>1</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:06:43+00:00</td><td>1</td><td>started</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:06:42+00:00</td><td>0</td><td>approved</td><td>Akhila Gudepu</td><td></td></tr><tr><td>2026-12-09T04:06:16+00:00</td><td>0</td><td>completed - awaiting human approval</td><td>agent</td><td></td></tr><tr><td>2026-12-09T04:06:00+00:00</td><td>0</td><td>user story read</td><td>agent</td><td>source=jira</td></tr><tr><td>2026-12-09T04:05:59+00:00</td><td>0</td><td>started</td><td>agent</td><td></td></tr>
 </table>
 </body>
 </html>
