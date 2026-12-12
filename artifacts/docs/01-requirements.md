@@ -1,64 +1,68 @@
 # 01 Requirements: EPMCDMETST-74029
 
-Source: [EPMCDMETST-74029](https://jiraeu.epam.com/browse/EPMCDMETST-74029), approved in Phase 0.
+Source: [Jira story](00-jira-story.md), approved in Phase 0.
 
 ## Summary
 
-Traveler can filter accommodation search results by amenities (Free Wi-Fi, Breakfast included, Internet included) and property type (Hotel, Villa, Building). Filters are multi-select and combine as described below.
+Travelers can filter accommodation search results by amenities and property type. Multiple filters may be selected within and across groups. The story specifies OR logic within a group and AND logic between groups.
 
 ## Functional requirements
 
-- FR-1: Filters appear on the accommodation search results page.
-- FR-2: Amenity group offers "Free Wi-Fi", "Breakfast included", and "Internet included".
-- FR-3: Property type group offers "Hotel", "Villa", and "Building".
-- FR-4: Selecting one or more filters shows only matching properties.
-- FR-5: Within a group, logic is OR (Hotel OR Villa OR Building; Free Wi-Fi OR Breakfast included OR Internet included).
-- FR-6: Across groups, logic is AND (amenity AND property type).
-- FR-7: Deselecting a filter updates results; with no filters, the unfiltered results for the same search are shown.
-- FR-8: When no properties match, show a "No results found" message, keep the selected filters shown, and show a "Clear filters" control.
-- FR-9: "Clear filters" resets all selections and restores unfiltered results for the same search.
-- FR-10: Filter groups are independent: deselecting one group's filter does not change the other group's selections.
-- FR-11: Selecting "Internet included" or "Building" applies the same filtering rules as the other options (FR-4 to FR-6).
+- FR-1: Show amenity and property-type filters on the accommodation search results page. Trace: Gherkin background and all filter scenarios.
+- FR-2: Provide Free Wi-Fi, Breakfast included, and Internet included amenity options. Trace: Gherkin scenarios for Free Wi-Fi and Breakfast; Internet included is specified in the story description only.
+- FR-3: Provide Hotel, Villa, and Building property-type options. Trace: Gherkin scenarios for Hotel and Villa; Building is specified in the story description only.
+- FR-4: Selecting a filter limits results to matching properties and indicates the selected filter. Trace: single-filter scenarios.
+- FR-5: Apply OR logic to selected values within the same group. Trace: multi-select amenities and multi-select property types scenarios.
+- FR-6: Apply AND logic between groups when both amenities and property types are selected. Trace: combined-filter scenarios.
+- FR-7: Deselecting a filter updates results; when no filters remain, restore the unfiltered results for the same search. Trace: deselecting a filter scenario.
+- FR-8: If no properties match, show a "No results found" message, show zero results, preserve the selected filters, and provide a "Clear filters" control. Trace: no-results scenario.
+- FR-9: "Clear filters" removes all selections and restores the unfiltered results for the same search. Trace: clear-filters scenario.
+- FR-10: The amenity and property-type groups maintain independent selections. Changing a selection in one group must not change selections in the other group. Trace: independent-groups scenario.
+- FR-11: Internet included and Building, if confirmed in scope, follow the same selection and filtering rules as the other values. Trace: story description; not covered by the Gherkin scenarios.
 
 ## Non-functional requirements
 
-- NFR-1: Results reflect the selected filters after each change (instant or via apply; observable outcome is what matters).
-- NFR-2: Selected filter state is visible to the traveler at all times on the results page.
+- NFR-1: Results must reflect the current selected filters after a change. The story allows either immediate updates or an explicit apply action; no response-time target is specified.
+- NFR-2: The selected filter state must remain visible to the traveler on the results page.
+
+The story does not specify measurable performance, accessibility, security, or compatibility requirements. These remain unspecified rather than assumed.
 
 ## Out of scope
 
-- Price, rating, distance, accessibility, cancellation filters
+- Price, rating, distance, accessibility, and cancellation filters
 - Sorting behavior
-- Saved filters or profile sync
+- Saved filters or profile synchronization
 - Map view behavior
 
 ## Assumptions
 
-- Filtering happens on the search results page only.
-- Logic rules in FR-5 and FR-6 are as stated in the story.
-- Exact UI controls (checkbox, chip, apply button) are not specified; the story only fixes observable outcomes.
+- Filtering occurs on the accommodation search results page.
+- OR applies within each group; AND applies between groups.
+- The listed observable outcomes matter, but the control type (for example, checkbox or chip) is not prescribed.
+- The Gherkin scenarios embedded in the Jira description are the acceptance-criteria source because the separate Jira acceptance-criteria field is reported as "Not Found".
 
 ## Open questions
 
-- Q-1: Does "Clear filters" appear only after no results, or whenever any filter is selected? The story requires it in the no-results case (scenario "No results for selected filters") and implies it exists generally ("A Clear filters control is available"). Confirm.
-- Q-2: Is the filter change applied instantly or via an explicit apply action? The story allows either.
-- Q-3: How are property types and amenities tagged on each property in the data source? Not stated in the story.
-- Q-4: Is the story's acceptance criteria field empty in Jira (reported as "Not Found")? Criteria exist only in the description, so the description is treated as the source of truth.
-- Q-5: Is "Internet included" a separate amenity from "Free Wi-Fi", or the same filter under another name? The Gherkin scenarios do not cover it.
-- Q-6: The Gherkin scenarios cover only Hotel and Villa. Should "Building" get its own scenarios? The Jira summary still lists the old options (Free WiFi, Breakfast; Hotel, Villa), so the title needs updating.
+- Q-1: Should "Clear filters" be visible whenever any filter is selected, or only in the no-results state? The story explicitly requires it for no results and says the control is available generally.
+- Q-2: Should filtering update immediately or require an apply action? The story allows either behavior.
+- Q-3: What source-data values identify each amenity and property type? The story does not define the data mapping.
+- Q-4: Can the Jira acceptance-criteria field be populated? It is currently "Not Found"; this document uses the Gherkin scenarios in the description.
+- Q-5: Is Internet included distinct from Free Wi-Fi? It appears in the description but has no Gherkin scenario.
+- Q-6: Is Building definitively in scope? It appears in the description but not in the Gherkin scenarios, and the Jira summary still lists only Hotel and Villa.
 
-## Traceability to acceptance criteria
+## Traceability
 
-| Story scenario | Requirement |
+| Story scenario or description | Requirement |
 |---|---|
-| Free WiFi only / Breakfast included only | FR-2, FR-4 |
+| Results-page background and filter scenarios | FR-1 |
+| Free Wi-Fi and Breakfast included only | FR-2, FR-4 |
 | Multi-select amenities (OR) | FR-5 |
-| Hotel only / Villa only | FR-3, FR-4 |
+| Hotel only and Villa only | FR-3, FR-4 |
 | Multi-select property types (OR) | FR-5 |
-| Amenity AND property type | FR-6 |
-| Multiple amenities with multiple types | FR-5, FR-6 |
+| Amenity and property type combined | FR-6 |
+| Multiple amenities and multiple types | FR-5, FR-6 |
 | No results for selected filters | FR-8 |
 | Clear filters after no results | FR-9 |
 | Deselecting a filter updates results | FR-7 |
-| Selected filters independent across groups | FR-10 |
-| Internet included and Building (description only, no scenario) | FR-2, FR-3, FR-5, FR-11 |
+| Filter groups are independent | FR-10 |
+| Internet included and Building (description only) | FR-2, FR-3, FR-11 |

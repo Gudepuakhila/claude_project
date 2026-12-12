@@ -1,44 +1,58 @@
 # 03 Design Review: EPMCDMETST-74029
 
-Reviews [02-architecture.md](02-architecture.md) against [01-requirements.md](01-requirements.md).
+Reviews the current [architecture](02-architecture.md) against the approved [requirements](01-requirements.md) and implementation.
 
 ## Coverage check
 
-| Requirement | Covered by architecture | Status |
+| Requirement | Architecture coverage | Review status |
 |---|---|---|
-| FR-1 Filters on results page | UI component | Covered |
-| FR-2, FR-3 Filter options | UI filter panel (includes Internet included and Building) | Covered |
-| FR-4 Show matching properties only | Search API filter parameters | Covered |
-| FR-5 OR within group | Filter state store and query logic | Covered |
-| FR-6 AND across groups | Query logic | Covered |
-| FR-7 Deselect updates results | Filter state store and request flow | Covered |
-| FR-8 No-results message and Clear filters | UI, data flow step 4 | Covered |
-| FR-9 Clear filters resets | Data flow step 5 | Covered |
-| FR-10 Independent groups | Filter state store | Covered |
-| NFR-1 Results reflect filters | Debounce or apply step | Partly; Q-2 open |
-| NFR-2 Filter state visible | URL query string and UI | Covered |
-| FR-11 Internet included and Building use same rules | Query logic and filter state store | Covered; no test scenarios yet |
+| FR-1 Results-page filters | Flask page route and semantic filter controls | Covered |
+| FR-2, FR-3 Amenity and type options | HTML controls, JavaScript labels, and server allowlists | Covered; see finding DR-03 about duplicated definitions |
+| FR-4 Matching results and selected state | API filtering and client checkbox state | Covered |
+| FR-5 OR within each group | `apply_filters` amenity intersection and type membership | Covered |
+| FR-6 AND across groups | Both selected group predicates must match | Covered |
+| FR-7 Deselect and restore unfiltered results | Client updates URL and requests current state | Covered |
+| FR-8 No-results state | API returns an empty result; UI renders message and retains selected state | Covered |
+| FR-9 Clear filters | Client clears both groups and requests unfiltered results | Covered |
+| FR-10 Independent groups | Separate client sets and server parameters | Covered |
+| FR-11 Internet and Building behavior | Allowlisted values and common group rules | Implemented; story-level scope remains unconfirmed (DR-02) |
+| NFR-1 Current results after changes | Debounced requests and stale-response guard | Covered by design; retain regression tests |
+| NFR-2 Selected state visible | Checkboxes restored from URL state | Covered |
 
 ## Findings
 
-- **High: Q-3 unresolved.** The design depends on each property having amenity and type tags. If the data source lacks either tag, FR-4 to FR-6 cannot be met. Owner must confirm the data source before implementation. Architecture D-3 records this as a decision, but it is still an assumption.
-- **High: Q-5 unresolved.** "Internet included" may duplicate "Free Wi-Fi". If it is a separate tag, the data source must carry it; otherwise FR-2 and FR-5 cannot be verified.
-- **High: empty group semantics.** The query rule says an empty group means "no constraint". This matches the story's scenarios but is not stated in the story. Add an explicit test.
-- **Medium: Q-1 unresolved.** Clear filters visibility is assumed to be always-on when a filter is selected. Confirm before the UI is built.
-- **Medium: Q-2 unresolved.** Instant vs apply changes the request flow and the race-condition handling. The design should pick one.
-- **Medium: Q-6 unresolved.** "Building" has no Gherkin scenarios, so FR-11 has no acceptance test. Add scenarios before Phase 4.
-- **Medium: stale responses.** Rapid filter changes can return out-of-order responses. The client must ignore responses for superseded filter states.
-- **Low: parameter validation.** Server rejects unknown values (per architecture). Define the error response format.
-- **Low: extensibility.** The parameter format must accept out-of-scope filters later without a breaking change.
+### DR-01: Production data source is not integrated
 
-## Recommendations
+**Severity: High for production; low for the sample/demo application.** `app/data.py` supplies seven in-memory sample properties. The architecture correctly records that the real data source and its amenity/type mapping are unknown (Q-3), but a production search page would otherwise return incomplete or fictitious inventory.
 
-1. Confirm Q-3 and Q-5 with the data owner before Phase 4.
-2. Confirm D-1 and D-2 (Q-1, Q-2) with the human approver, and record the decisions in the architecture file.
-3. Add test cases for empty group, deselecting the last filter in a group, out-of-order responses, and Building / Internet included (Q-6).
-4. Define the API error contract for invalid filter values.
-5. Update the Jira title so it matches the description.
+**Recommendation:** Confirm the real inventory source and mapping with its owner before production deployment. Implement a data-provider boundary behind `create_app` and add integration/contract tests for real records. The current injectable property list is a useful test seam; do not add a database until the actual source is selected.
+
+### DR-02: Internet and Building scope is still ambiguous
+
+**Severity: Medium.** Both values are present in the description and implementation, and local manual/automated cases cover them, but neither appears in the Jira Gherkin acceptance scenarios. The implementation therefore encodes a reasonable interpretation that may not be the approved product scope.
+
+**Recommendation:** Ask the product owner to confirm Q-5 and Q-6. If in scope, add explicit acceptance scenarios to Jira and retain TC-18 through TC-21; otherwise remove the unsupported options and revise FR-11 and associated tests.
+
+### DR-03: Filter option definitions can drift
+
+**Severity: Medium.** Keys and labels are represented separately in `app/static/index.html`, `app/static/app.js`, and `app/filters.py`. Adding or renaming an option requires coordinated edits; a mismatch could render a value the API rejects or render an unknown result label.
+
+**Recommendation:** Define one authoritative option registry and use it to render or expose UI options, or add a contract test asserting that HTML values, JavaScript labels, and server allowlists remain consistent. Prefer the contract test if keeping the current static UI.
+
+### DR-04: Supported inventory scale is unspecified
+
+**Severity: Low.** `apply_filters` scans the full in-memory property list on each request, which is appropriate for the included sample data but has no pagination or query/index boundary for a large inventory. The Jira story sets no volume or latency target.
+
+**Recommendation:** Confirm expected result-set size and latency before production integration. If inventory is large, move filtering to the underlying search/data provider and add pagination or bounded results; do not prematurely optimize the sample implementation.
+
+## Resolved or adequately addressed concerns
+
+- The API error contract is defined: unknown keys return HTTP 400 with a JSON error, and the UI presents the message.
+- Empty groups impose no constraint; duplicate values are deduplicated by set parsing. Existing API tests cover these parser behaviors.
+- The 250 ms debounce and monotonically increasing request ID are documented and covered by the UI stale-response test.
+- The clear button is currently shown whenever any filter is selected (D-1), and the UI has a test for its visibility. Product confirmation of Q-1 is still useful but does not block the current implementation.
+- Internet and Building have local manual and automation coverage, although the Jira acceptance criteria should be clarified as described in DR-02.
 
 ## Verdict
 
-Architecture is sound for the stated scope, but Phase 4 should not start until Q-3 and Q-5 are confirmed, Q-6 scenarios are added, and D-1 and D-2 are confirmed.
+The architecture covers FR-1 through FR-10 and both NFRs for the current sample application. The main production readiness gap is the real data source (DR-01); product scope for Internet and Building should also be confirmed (DR-02). The remaining findings are maintainability and scale considerations and do not invalidate the current filter behavior.

@@ -1,43 +1,28 @@
 # 04 Implementation Plan: EPMCDMETST-74029
 
-Based on [02-architecture.md](02-architecture.md), with decisions D-1 to D-5 and the review in [03-design-review.md](03-design-review.md).
+Based on the implemented [architecture](02-architecture.md) and current [design review](03-design-review.md). The filter UI, API, query-state handling, filtering rules, and most scenario tests already exist; this plan covers remaining decisions and hardening rather than rebuilding those components.
 
 ## Task breakdown
 
-Ordered by dependency. Each task has a clear done condition.
+Ordered by dependency and priority. Each task has a specific completion check.
 
-| # | Task | Depends on | Done when |
-|---|---|---|---|
-| T1 | Define filter parameter contract (`amenities`, `types`) and validation rules | none | Contract documented; unknown values produce a 400 error with a defined body |
-| T2 | Implement query logic: OR within group, AND across groups, empty group means no constraint | T1 | Unit tests pass for all rows of the filter-rules table in the architecture, including Internet included and Building |
-| T3 | Expose search API with filter parameters | T2 | API tests for no filters, single filter, multi-select, combined groups, no results, invalid input |
-| T4 | Filter state store on the client; filter state kept in URL query string | T1 | Store unit tests: OR within group, independent groups, deselect last filter in a group |
-| T5 | Filter panel UI (Amenities and Property Type groups) | T4 | Filters render with correct labels; selection state matches store |
-| T6 | Debounced request flow with stale-response guard | T3, T4 | Only the latest filter state renders; out-of-order responses are ignored |
-| T7 | No-results state: message, selected filters still shown, "Clear filters" visible | T5, T6 | Matches FR-8 |
-| T8 | Clear filters resets state and restores unfiltered results for the same search | T7 | Matches FR-9 |
-| T9 | Playwright + Python UI tests for every story scenario | T5 to T8 | All 12 Gherkin scenarios from the story pass; Internet included and Building scenarios added once Q-6 is answered |
-| T10 | Regression check of existing search results behavior with no filters | T3, T6 | Unfiltered results unchanged |
-
-## Priority
-
-- P1 (blocking): T1, T2, T3, T4
-- P2 (core UI): T5, T6, T7, T8
-- P3 (verification): T9, T10
+| ID | Priority | Task | Requirements | Depends on | Verification / done condition |
+|---|---|---|---|---|---|
+| T1 | P1 | Confirm whether Internet included and Building are in scope; confirm Internet's relationship to Free Wi-Fi. Update Jira acceptance criteria and FR-11 accordingly. | FR-2, FR-3, FR-11 | Product-owner decision | Jira story contains explicit acceptance scenarios or explicitly excludes the options; requirements and review reflect the decision. |
+| T2 | P1 | Confirm the production inventory source and the field/value mapping for property type and amenities. Do not select or add a database without this information. | FR-4, FR-5, FR-6, FR-11, NFR-1 | Data-owner decision; representative records | Data contract identifies source, type/amenity mapping, error behavior, and a representative fixture; reviewed by the data owner. |
+| T3 | P1 | Add a cross-layer consistency test for option keys and labels across HTML controls, JavaScript label maps, and Python allowlists. | FR-2, FR-3, FR-11 | T1 | Focused pytest fails on a one-layer option mismatch and passes for the confirmed option set. |
+| T4 | P1, blocked | Integrate the confirmed production source behind the existing `create_app` data injection boundary; retain sample data for tests if useful. | FR-4, FR-5, FR-6, FR-11, NFR-1 | T1, T2, source access and approved contract | Integration tests use representative source records and verify unfiltered, amenity, type, and combined searches. Do not start until T2 is resolved. |
+| T5 | P2 | Confirm expected inventory size and response-time target; decide whether provider-side filtering, pagination, or bounded results are required. | NFR-1 | Expected usage and volume | Record measurable volume/latency expectations and a decision in the architecture, or document sample-app scope. |
+| T6 | P2 | Preserve and run regression coverage for parsing, OR/AND behavior, empty/duplicate values, clear/deselect, reload, failures, and stale responses; add only gaps found after T1. | FR-4 to FR-10, NFR-1, NFR-2 | T1 for final option cases | `pytest` passes and each confirmed requirement maps to a unit, API, or Playwright test. Existing suites include `tests/test_filters.py` and tests under `tests/automation_scripts/`. |
 
 ## Dependency order
 
-T1 → T2 → T3 → T6 (needs T4 too)
-T1 → T4 → T5 → T7 → T8
-T3, T6, T8 → T9 → T10
+T1 and T2 are owner decisions and can proceed in parallel. T3 depends on T1. T4 depends on T1 and T2 and remains blocked until the source contract and access are available. T5 can be decided with the data owner. T6 follows confirmed scope and implementation changes.
 
-## Risks for implementation
+## Phase 5 boundary
 
-- Data source tags (D-3) must be verified against real records before T2 is merged. Confirm with the data owner.
-- Q-5 (is "Internet included" separate from "Free Wi-Fi") must be answered before T1 defines the amenity values.
-- Stale-response handling (T6) is easy to miss and causes flaky UI tests. Add an explicit test for it.
-- Query string sync (T4) must not reset filters on page reload when the URL is valid.
+Do not rebuild the existing filter UI or API. Phase 5 should implement only approved, in-scope plan items. If the production source or option scope is unresolved, record the blocker and avoid speculative integration or dependency changes. The options consistency test is independently actionable once T1 is confirmed.
 
 ## Out of scope
 
-Price, rating, distance, accessibility, cancellation filters; sorting; saved filters; map view.
+Price, rating, distance, accessibility, and cancellation filters; sorting; saved filters; map view; choosing a production database or search vendor before the source and scale requirements are known.

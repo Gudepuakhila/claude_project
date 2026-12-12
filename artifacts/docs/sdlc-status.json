@@ -5,13 +5,13 @@
     "summary": "Advanced accommodation search filtering by amenities and property type (Free WiFi, Breakfast; Hotel, Villa)",
     "url": "https://jiraeu.epam.com/browse/EPMCDMETST-74029"
   },
-  "created_at": "2026-12-09T04:05:59+00:00",
-  "updated_at": "2026-12-09T05:58:46+00:00",
-  "overall_status": "completed",
+  "created_at": "2026-12-11T07:13:12+00:00",
+  "updated_at": "2026-12-12T15:23:04+00:00",
+  "overall_status": "in_progress",
   "current_phase": {
     "id": 10,
     "name": "Pull Request",
-    "status": "approved"
+    "status": "in_progress"
   },
   "phases": [
     {
@@ -20,8 +20,8 @@
       "name": "Jira Intake",
       "description": "Connect to Jira and read the user story.",
       "status": "approved",
-      "started_at": "2026-12-09T04:05:59+00:00",
-      "completed_at": "2026-12-09T04:06:16+00:00",
+      "started_at": "2026-12-11T07:13:12+00:00",
+      "completed_at": "2026-12-11T07:17:33+00:00",
       "artifacts": [
         "artifacts/docs/00-jira-story.md",
         "artifacts/docs/jira-story.json"
@@ -30,7 +30,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:06:42+00:00",
+        "decided_at": "2026-12-11T07:18:16+00:00",
         "comments": null
       }
     },
@@ -40,8 +40,8 @@
       "name": "Requirements",
       "description": "Clarify and capture functional and non-functional requirements.",
       "status": "approved",
-      "started_at": "2026-12-09T04:06:43+00:00",
-      "completed_at": "2026-12-09T04:07:26+00:00",
+      "started_at": "2026-12-11T07:22:20+00:00",
+      "completed_at": "2026-12-11T07:22:48+00:00",
       "artifacts": [
         "artifacts/docs/01-requirements.md"
       ],
@@ -49,7 +49,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:07:49+00:00",
+        "decided_at": "2026-12-12T05:48:02+00:00",
         "comments": null
       }
     },
@@ -59,8 +59,8 @@
       "name": "Architecture",
       "description": "Propose components, technology choices and data flow.",
       "status": "approved",
-      "started_at": "2026-12-09T04:07:50+00:00",
-      "completed_at": "2026-12-09T04:08:03+00:00",
+      "started_at": "2026-12-12T05:48:25+00:00",
+      "completed_at": "2026-12-12T05:52:12+00:00",
       "artifacts": [
         "artifacts/docs/02-architecture.md"
       ],
@@ -68,7 +68,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:08:33+00:00",
+        "decided_at": "2026-12-12T05:59:31+00:00",
         "comments": null
       }
     },
@@ -78,8 +78,8 @@
       "name": "Design Review",
       "description": "Senior-reviewer style risk and gap analysis of the architecture.",
       "status": "approved",
-      "started_at": "2026-12-09T04:08:34+00:00",
-      "completed_at": "2026-12-09T04:08:58+00:00",
+      "started_at": "2026-12-12T06:06:25+00:00",
+      "completed_at": "2026-12-12T06:07:00+00:00",
       "artifacts": [
         "artifacts/docs/03-design-review.md"
       ],
@@ -87,7 +87,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:09:20+00:00",
+        "decided_at": "2026-12-12T06:08:01+00:00",
         "comments": null
       }
     },
@@ -97,8 +97,8 @@
       "name": "Implementation Planning",
       "description": "Prioritised, dependency-ordered task breakdown.",
       "status": "approved",
-      "started_at": "2026-12-09T04:09:21+00:00",
-      "completed_at": "2026-12-09T04:13:07+00:00",
+      "started_at": "2026-12-12T06:08:14+00:00",
+      "completed_at": "2026-12-12T06:17:06+00:00",
       "artifacts": [
         "artifacts/docs/04-impl-plan.md"
       ],
@@ -106,7 +106,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:13:44+00:00",
+        "decided_at": "2026-12-12T06:19:41+00:00",
         "comments": null
       }
     },
@@ -116,8 +116,8 @@
       "name": "Implementation",
       "description": "Implement the approved plan with unit tests.",
       "status": "approved",
-      "started_at": "2026-12-09T04:13:45+00:00",
-      "completed_at": "2026-12-09T04:25:14+00:00",
+      "started_at": "2026-12-12T06:19:54+00:00",
+      "completed_at": "2026-12-12T06:20:57+00:00",
       "artifacts": [
         "artifacts/docs/05-implementation-summary.md"
       ],
@@ -125,7 +125,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:25:36+00:00",
+        "decided_at": "2026-12-12T06:24:47+00:00",
         "comments": null
       }
     },
@@ -135,8 +135,8 @@
       "name": "Code Review",
       "description": "Structured peer review against the review checklist.",
       "status": "approved",
-      "started_at": "2026-12-09T04:25:36+00:00",
-      "completed_at": "2026-12-09T04:26:13+00:00",
+      "started_at": "2026-12-12T06:25:23+00:00",
+      "completed_at": "2026-12-12T06:28:36+00:00",
       "artifacts": [
         "artifacts/docs/06-code-review.md"
       ],
@@ -144,7 +144,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:26:41+00:00",
+        "decided_at": "2026-12-12T06:29:36+00:00",
         "comments": null
       }
     },
@@ -154,8 +154,8 @@
       "name": "Verification",
       "description": "Run unit and integration tests and check document quality.",
       "status": "approved",
-      "started_at": "2026-12-09T04:26:41+00:00",
-      "completed_at": "2026-12-09T04:27:55+00:00",
+      "started_at": "2026-12-12T06:29:36+00:00",
+      "completed_at": "2026-12-12T06:31:25+00:00",
       "artifacts": [
         "artifacts/docs/07-verification-report.md"
       ],
@@ -163,7 +163,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:28:20+00:00",
+        "decided_at": "2026-12-12T06:32:28+00:00",
         "comments": null
       }
     },
@@ -173,8 +173,8 @@
       "name": "Manual Test Cases",
       "description": "Generate manual test cases traced to acceptance criteria.",
       "status": "approved",
-      "started_at": "2026-12-09T04:28:20+00:00",
-      "completed_at": "2026-12-09T04:28:54+00:00",
+      "started_at": "2026-12-12T06:32:29+00:00",
+      "completed_at": "2026-12-12T06:36:32+00:00",
       "artifacts": [
         "artifacts/docs/08-manual-test-cases.md"
       ],
@@ -182,7 +182,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:29:33+00:00",
+        "decided_at": "2026-12-12T06:42:43+00:00",
         "comments": null
       }
     },
@@ -192,8 +192,8 @@
       "name": "Automation Scripts (Playwright + Python)",
       "description": "Generate and run Playwright pytest automation for the manual test cases.",
       "status": "approved",
-      "started_at": "2026-12-09T04:29:34+00:00",
-      "completed_at": "2026-12-09T04:31:10+00:00",
+      "started_at": "2026-12-12T06:42:44+00:00",
+      "completed_at": "2026-12-12T14:46:03+00:00",
       "artifacts": [
         "artifacts/docs/09-automation-report.md"
       ],
@@ -201,7 +201,7 @@
         "required": true,
         "status": "approved",
         "approver": "Akhila Gudepu",
-        "decided_at": "2026-12-09T04:31:57+00:00",
+        "decided_at": "2026-12-12T15:18:55+00:00",
         "comments": null
       }
     },
@@ -211,15 +211,12 @@
       "name": "Pull Request",
       "description": "Create the PR with summary, changes, test evidence, limitations and checklist.",
       "status": "in_progress",
-      "started_at": "2026-12-09T04:31:57+00:00",
+      "started_at": "2026-12-12T15:18:55+00:00",
       "completed_at": null,
-      "artifacts": [
-        "artifacts/docs/10-pr-description.md",
-        "CHANGELOG.md"
-      ],
+      "artifacts": [],
       "approval": {
         "required": true,
-        "status": "pending",
+        "status": "not_requested",
         "approver": null,
         "decided_at": null,
         "comments": null
@@ -228,241 +225,227 @@
   ],
   "history": [
     {
-      "timestamp": "2026-12-09T04:05:59+00:00",
+      "timestamp": "2026-12-11T07:13:12+00:00",
       "phase": 0,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:06:00+00:00",
+      "timestamp": "2026-12-11T07:16:04+00:00",
       "phase": 0,
       "event": "user story read",
       "by": "agent",
       "details": "source=jira"
     },
     {
-      "timestamp": "2026-12-09T04:06:16+00:00",
+      "timestamp": "2026-12-11T07:17:33+00:00",
       "phase": 0,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:06:42+00:00",
+      "timestamp": "2026-12-11T07:18:16+00:00",
       "phase": 0,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:06:43+00:00",
+      "timestamp": "2026-12-11T07:22:20+00:00",
       "phase": 1,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:07:26+00:00",
+      "timestamp": "2026-12-11T07:22:48+00:00",
       "phase": 1,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:07:49+00:00",
+      "timestamp": "2026-12-12T05:48:02+00:00",
       "phase": 1,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:07:50+00:00",
+      "timestamp": "2026-12-12T05:48:25+00:00",
       "phase": 2,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:08:03+00:00",
+      "timestamp": "2026-12-12T05:52:12+00:00",
       "phase": 2,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:08:33+00:00",
+      "timestamp": "2026-12-12T05:59:31+00:00",
       "phase": 2,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:08:34+00:00",
+      "timestamp": "2026-12-12T06:06:25+00:00",
       "phase": 3,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:08:58+00:00",
+      "timestamp": "2026-12-12T06:07:00+00:00",
       "phase": 3,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:09:20+00:00",
+      "timestamp": "2026-12-12T06:08:01+00:00",
       "phase": 3,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:09:21+00:00",
+      "timestamp": "2026-12-12T06:08:14+00:00",
       "phase": 4,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:13:07+00:00",
+      "timestamp": "2026-12-12T06:17:06+00:00",
       "phase": 4,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:13:44+00:00",
+      "timestamp": "2026-12-12T06:19:41+00:00",
       "phase": 4,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:13:45+00:00",
+      "timestamp": "2026-12-12T06:19:54+00:00",
       "phase": 5,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:25:14+00:00",
+      "timestamp": "2026-12-12T06:20:57+00:00",
       "phase": 5,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:25:36+00:00",
+      "timestamp": "2026-12-12T06:24:47+00:00",
       "phase": 5,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:25:36+00:00",
+      "timestamp": "2026-12-12T06:25:23+00:00",
       "phase": 6,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:26:13+00:00",
+      "timestamp": "2026-12-12T06:28:36+00:00",
       "phase": 6,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:26:41+00:00",
+      "timestamp": "2026-12-12T06:29:36+00:00",
       "phase": 6,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:26:41+00:00",
+      "timestamp": "2026-12-12T06:29:36+00:00",
       "phase": 7,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:27:55+00:00",
+      "timestamp": "2026-12-12T06:31:25+00:00",
       "phase": 7,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:28:20+00:00",
+      "timestamp": "2026-12-12T06:32:28+00:00",
       "phase": 7,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:28:20+00:00",
+      "timestamp": "2026-12-12T06:32:29+00:00",
       "phase": 8,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:28:54+00:00",
+      "timestamp": "2026-12-12T06:36:32+00:00",
       "phase": 8,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:29:33+00:00",
+      "timestamp": "2026-12-12T06:42:43+00:00",
       "phase": 8,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:29:34+00:00",
+      "timestamp": "2026-12-12T06:42:44+00:00",
       "phase": 9,
       "event": "started",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:31:10+00:00",
+      "timestamp": "2026-12-12T14:46:03+00:00",
       "phase": 9,
       "event": "completed - awaiting human approval",
       "by": "agent",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:31:57+00:00",
+      "timestamp": "2026-12-12T15:18:55+00:00",
       "phase": 9,
       "event": "approved",
       "by": "Akhila Gudepu",
       "details": null
     },
     {
-      "timestamp": "2026-12-09T04:31:57+00:00",
+      "timestamp": "2026-12-12T15:18:55+00:00",
       "phase": 10,
       "event": "started",
       "by": "agent",
-      "details": null
-    },
-    {
-      "timestamp": "2026-12-09T05:58:38+00:00",
-      "phase": 10,
-      "event": "completed - awaiting human approval",
-      "by": "agent",
-      "details": null
-    },
-    {
-      "timestamp": "2026-12-09T05:58:46+00:00",
-      "phase": 10,
-      "event": "approved",
-      "by": "Akhila Gudepu",
       "details": null
     }
   ]
