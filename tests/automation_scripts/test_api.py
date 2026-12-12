@@ -73,3 +73,8 @@ def test_tc26_all_amenities_and_types_selected_returns_properties_with_any_ameni
     body = client.get("/api/search?amenities=wifi,breakfast,internet&types=hotel,villa,building").get_json()
     names = sorted(p["name"] for p in body["results"])
     assert names == ["Harbour Hotel", "Hillside Villa", "Old Town Inn", "Riverside Apartments", "Seaside Villa"]
+
+
+def test_tc34_internet_and_hotel_returns_no_properties(client):
+    body = client.get("/api/search?amenities=internet&types=hotel").get_json()
+    assert body == {"count": 0, "results": []}

@@ -122,3 +122,82 @@ def test_neg06_malformed_json_response_shows_generic_message(page, server):
     expect(page.locator("#status")).to_have_text(
         "Could not load results. Check the connection and try again."
     )
+
+
+def test_tc27_unknown_property_type_in_url_is_rejected_and_recoverable(page, server):
+    page.goto(f"{server.url}/?types=cabin")
+    expect(page.locator("#status")).to_have_text("Unknown types value(s): cabin")
+    expect(page.locator('input[name="types"]:checked')).to_have_count(0)
+    page.locator("#clear-filters").click()
+    expect_names(page, ALL)
+
+
+def test_tc28_multiple_amenities_match_either_value(page, server):
+    page.goto(server.url)
+    check(page, "amenities", "wifi")
+    check(page, "amenities", "breakfast")
+    expect_names(page, ["Harbour Hotel", "Hillside Villa", "Old Town Inn", "Seaside Villa"])
+
+
+def test_tc29_deselecting_amenity_preserves_type_filter(page, server):
+    page.goto(server.url)
+    check(page, "amenities", "wifi")
+    check(page, "types", "hotel")
+    page.locator('input[name="amenities"][value="wifi"]').uncheck()
+    expect(page.locator('input[name="types"][value="hotel"]')).to_be_checked()
+    expect_names(page, ["Harbour Hotel", "Old Town Inn", "Central Lodge"])
+
+
+def test_tc30_matching_type_does_not_show_no_results_state(page, server):
+    page.goto(server.url)
+    check(page, "types", "hotel")
+    expect_names(page, ["Harbour Hotel", "Old Town Inn", "Central Lodge"])
+    expect(page.locator("#no-results")).to_be_hidden()
+    expect(page.locator("#status")).to_have_text("3 result(s)")
+
+
+def test_tc31_clear_filters_hidden_with_no_selection(page, server):
+    page.goto(server.url)
+    expect_names(page, ALL)
+    expect(page.locator("#clear-filters")).to_be_hidden()
+
+
+def test_tc32_response_during_debounce_cannot_replace_current_state(page, server):
+    held = []
+
+    def hold_wifi_request(route):
+        if "amenities=wifi" in route.request.url and not held:
+            held.append(route)
+            return
+        route.continue_()
+
+    page.route("**/api/search*", hold_wifi_request)
+    page.goto(server.url)
+    expect_names(page, ALL)
+    check(page, "amenities", "wifi")
+    page.wait_for_timeout(300)
+    assert held, "The WiFi request was not intercepted."
+
+    check(page, "types", "hotel")
+    held[0].fulfill(response=page.request.get(f"{server.url}/api/search?amenities=wifi"))
+    page.wait_for_timeout(25)
+
+    visible_names = sorted(
+        item.split(" (")[0] for item in page.locator("#results li").all_text_contents()
+    )
+    assert visible_names == sorted(ALL), "A response for the superseded selection was rendered."
+    expect_names(page, ["Harbour Hotel"])
+
+
+def test_tc33_failed_search_does_not_present_previous_results_as_current(page, server):
+    page.goto(server.url)
+    expect_names(page, ALL)
+    page.route(
+        "**/api/search*",
+        lambda route: route.fulfill(status=500, body="Internal error", content_type="text/plain"),
+    )
+    check(page, "amenities", "wifi")
+    expect(page.locator("#status")).to_have_text(
+        "Could not load results. Check the connection and try again."
+    )
+    expect(page.locator("#results li")).to_have_count(0)

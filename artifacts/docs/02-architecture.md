@@ -1,57 +1,66 @@
 # 02 Architecture: EPMCDMETST-74029
 
-Based on [01-requirements.md](01-requirements.md). The story does not describe an existing system, so this design is a proposal and assumes a web search results page backed by a search API.
+Based on the approved [requirements](01-requirements.md) and the current implementation in `app/`.
 
-## Components
+## Architecture overview
 
-- **Search results page (UI):** renders the results list, the filter panel (Amenities group with Free Wi-Fi, Breakfast included, Internet included; Property Type group with Hotel, Villa, Building), the selected-filter state, the "No results found" message, and the "Clear filters" control. Covers FR-1 to FR-3, FR-7 to FR-11.
-- **Filter state store (client):** holds selections per group. Enforces OR within a group and keeps groups independent (FR-5, FR-10). Single source of truth for the UI.
-- **Search API (server):** accepts the search query plus filter parameters and returns matching properties. Applies the AND-across-groups rule (FR-6) and the OR-within-group rule (FR-5).
-- **Property data source:** stores each property's amenities and property type. Open question Q-3 in the requirements applies here.
+The feature is a small Flask application that serves a static browser UI and a JSON search endpoint. The browser owns the selected-filter state and encodes it in the URL query string. The server validates filter values and applies them to the configured property list. The default data source is an in-memory sample dataset; there is no database or external search service in this implementation.
 
-## Technology choices (proposed)
+## Components and responsibilities
 
-- Client: keep the existing results page framework. Filter state lives in the URL query string so results are shareable and reload-safe.
-- API: a single search endpoint with filter parameters, for example `amenities=wifi,breakfast,internet&types=hotel,villa,building`. Parameter values are provisional until Q-5 is answered.
-- Query logic: `(amenity IN selected) AND (type IN selected)`, with an empty group meaning "no constraint on that group".
-- Testing: Playwright + Python for the UI scenarios, and API tests for the filter logic.
+| Component | Responsibility | Requirement mapping |
+|---|---|---|
+| `app/server.py` Flask app | Serves the results page and static assets; exposes `GET /api/search`; validates query filters through the filter module; returns JSON results or a 400 error. | FR-1, FR-4, FR-8 |
+| `app/static/index.html` | Defines the results page, amenity and type checkbox groups, clear button, live status, no-results message, and results list. | FR-1, FR-2, FR-3, FR-8, FR-9 |
+| `app/static/app.js` | Maintains selected values, restores and writes URL query state, synchronizes checkboxes, debounces requests, ignores stale responses, renders results/errors, and clears selections. | FR-4, FR-7, FR-8, FR-9, FR-10, NFR-1, NFR-2 |
+| `app/filters.py` | Defines allowed option keys; parses comma-separated parameters; rejects unknown values; applies OR within each group and AND across non-empty groups. | FR-2, FR-3, FR-4, FR-5, FR-6, FR-11 |
+| `app/data.py` | Supplies the default in-memory property records with type and amenity tags. `create_app(properties=...)` allows tests or callers to inject another dataset. | FR-4, FR-11; data source for FR-5 and FR-6 |
+| `tests/` and `tests/automation_scripts/` | Unit and API tests verify parsing/filter behavior; Playwright tests exercise browser interactions and scenarios. | Verification of FR-1 through FR-11 and NFR-1/NFR-2 |
 
-## Data flow
+## Data flow and state
 
-1. Traveler opens the results page for a search. The client calls the search API with no filters and renders the unfiltered list.
-2. Traveler selects or deselects a filter. The filter state store updates and the client requests results with the new filter parameters.
-3. Search API returns matching properties. The client renders them.
-4. If the result set is empty, the client shows "No results found", keeps the selected filters visible, and shows "Clear filters".
-5. "Clear filters" empties the filter state and requests the unfiltered results for the same search.
+1. The browser requests `/`. Flask serves `app/static/index.html`, which loads the CSS and JavaScript from `/static/`.
+2. `app.js` reads `amenities` and `types` from `window.location.search`, initializes checkbox state, and requests `/api/search`.
+3. On a checkbox change, JavaScript updates the corresponding `Set`, synchronizes the URL with `history.replaceState`, updates the clear-button visibility, and schedules a request after a 250 ms debounce.
+4. The browser sends selected keys as comma-separated query parameters, for example `/api/search?amenities=wifi,breakfast&types=hotel,villa`.
+5. Flask parses the parameters. Unknown keys produce HTTP 400 with a JSON error. Valid keys are passed to `apply_filters` with the app's property list.
+6. The API returns `{ "count": n, "results": [...] }`. The UI renders the result list, count, and no-results state. Network or response errors are shown in the status text.
+7. Each request receives a monotonically increasing ID in the browser. Responses from older requests are ignored so a slower, stale result cannot replace the latest selection.
+8. Clear filters empties both sets, updates the URL and checkboxes, and requests the unfiltered list. Reloading the page restores selections from the query string.
 
-## Filter rules
+## Filter semantics
 
-| Selection | Result |
-|---|---|
-| No filters | All properties for the search |
-| Free Wi-Fi only | Properties with Free Wi-Fi |
-| Free Wi-Fi + Breakfast included | Free Wi-Fi OR Breakfast included |
-| Internet included + Free Wi-Fi | Internet included OR Free Wi-Fi (pending Q-5) |
-| Hotel + Villa + Building | Hotel OR Villa OR Building |
-| Free Wi-Fi + Hotel | Free Wi-Fi AND Hotel |
-| (Free Wi-Fi OR Breakfast included) + (Hotel OR Villa OR Building) | Both group rules applied together |
+- No selected values in a group means that group imposes no constraint.
+- Multiple amenities use OR: a property matches when it has at least one selected amenity.
+- Multiple property types use OR: a property matches when its type is one of the selected types.
+- When both groups have selections, both group predicates must match (AND across groups).
+- Amenity and type keys are validated against `AMENITY_OPTIONS` and `TYPE_OPTIONS`; unknown keys are rejected rather than ignored.
+- Internet is represented by its own `internet` key, and Building by its own `building` type key. These implement the description-level scope while the related Jira questions remain open.
 
-## Non-functional design notes
+## Technology choices and alternatives
 
-- Results must reflect selected filters after each change (NFR-1). Use a debounced request or an apply step; Q-2 remains open.
-- Filter state must stay visible on the results page at all times (NFR-2).
-- Filter parameters are validated server-side. Unknown values are rejected, not ignored.
+- **Flask** is already used by the app and provides the page routes and JSON endpoint with minimal additional infrastructure. A separate API framework or remote search service would add deployment and integration complexity not required by the story.
+- **Static HTML and vanilla JavaScript** keep the UI lightweight and fit the existing app. A frontend framework such as React could help if the page grows, but is unnecessary for the current controls and state.
+- **URL query parameters** make selected filters visible, reload-safe, and shareable. A server-side session would hide that state and require session storage; an apply-form submission would require a different interaction flow.
+- **In-memory sample data** keeps the feature runnable and testable without a database. Production data should come from the real accommodation source once its schema and mapping are defined (Q-3); adding a database now would be speculative.
+- **Playwright with pytest**, plus Flask test-client and unit tests, covers browser behavior and API/filter logic using the repository's existing test stack.
 
-## Decisions
+No new runtime dependencies are introduced by this architecture.
 
-- D-1 (Q-1): "Clear filters" is visible whenever any filter is selected.
-- D-2 (Q-2): Filter changes apply instantly with a debounced request.
-- D-3 (Q-3): Each property has amenity and property-type tags in the data source.
-- D-4 (Q-5, open): "Internet included" is treated as a separate amenity tag until the human confirms otherwise.
-- D-5 (Q-6, open): "Building" uses the same OR rule as Hotel and Villa; no separate scenarios are designed yet.
+## Decisions and open design questions
+
+- D-1: The clear button is visible whenever at least one filter is selected.
+- D-2: Filter changes trigger a debounced request after 250 ms; there is no apply button.
+- D-3: Each property has a `type` and `amenities` list. The current records are samples, not a production data integration.
+- D-4: Internet included remains separate from Free Wi-Fi until Q-5 is answered.
+- D-5: Building follows the same OR-within-types behavior as Hotel and Villa; confirm its scope against Q-6.
+- Q-1: Confirm whether the clear button visibility rule is intended beyond the no-results case.
+- Q-3: Define the production data source and its amenity/type mapping.
+- Q-5/Q-6: Confirm Internet and Building scope because they appear in the description but not the Gherkin scenarios.
 
 ## Risks and gaps
 
-- Out-of-order responses from rapid filter changes must be ignored by the client.
-- Out-of-scope filters and sorting must not change the filter parameter contract, so the parameter format should be extensible.
-- The Jira title still lists the old options. This does not affect the design but should be corrected in Jira.
+- The app currently uses sample data; results will not represent live accommodation inventory until integrated with the real data source.
+- Query-string values are parsed on page load and rejected by the API when unknown. The UI displays the API error, but the server does not normalize or silently discard invalid values.
+- Browser request ordering is protected by a request ID guard; changes to request handling should retain coverage for stale responses.
+- Accessibility and browser compatibility targets are not specified in the story and need confirmation before being treated as acceptance criteria.

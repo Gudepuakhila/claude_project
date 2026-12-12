@@ -52,6 +52,11 @@ function renderResults(payload) {
   document.getElementById("status").textContent = `${payload.count} result(s)`;
 }
 
+function clearResults() {
+  document.getElementById("results").replaceChildren();
+  document.getElementById("no-results").hidden = true;
+}
+
 async function fetchResults() {
   const requestId = ++latestRequestId;
   const params = new URLSearchParams();
@@ -63,17 +68,20 @@ async function fetchResults() {
     const payload = await response.json();
     if (requestId !== latestRequestId) return; // superseded by a newer filter change
     if (!response.ok) {
+      clearResults();
       status.textContent = payload.error;
       return;
     }
     renderResults(payload);
   } catch (error) {
     if (requestId !== latestRequestId) return;
+    clearResults();
     status.textContent = "Could not load results. Check the connection and try again.";
   }
 }
 
 function scheduleUpdate() {
+  latestRequestId += 1;
   renderControls();
   writeStateToUrl();
   clearTimeout(debounceTimer);

@@ -1,43 +1,58 @@
 # 07 Verification Report: EPMCDMETST-74029
 
-Covers the implementation in [05-implementation-summary.md](05-implementation-summary.md).
+Verification of the current application and phase 0–6 artifacts for the approved [requirements](01-requirements.md), [implementation summary](05-implementation-summary.md), and [code review](06-code-review.md).
 
 ## Test run
 
-Command: `py -m pytest -v`
-Result: 51 passed, 0 failed, 0 errors, 0 skipped, 1 warning (duration 14.86s). Python 3.12, pytest 9.2.0, Playwright chromium.
+- Command: `.venv\\Scripts\\python.exe -m pytest -v`
+- Environment: Python 3.12.10, pytest 9.2.0, Playwright Chromium.
+- Result: 57 passed, 0 failed, 0 errors, 0 skipped; 1 warning; 13.58 seconds.
 
-| Area | Tests | Result |
-|---|---|---|
-| Unit and API (`test_filters.py`, `test_api.py`) | 21 | Pass |
-| UI, story TC-01 to TC-20 (`test_ui.py`) | 20 | Pass |
-| UI, scenarios pos01 to pos04 and neg01 to neg06 (`test_ui_scenarios.py`) | 10 | Pass |
+| Area | Collected | Result |
+|---|---:|---|
+| Unit filters (`tests/test_filters.py`) | 15 | Pass |
+| API (`tests/automation_scripts/test_api.py`) | 12 | Pass |
+| Browser UI (`tests/automation_scripts/test_ui.py`) | 20 | Pass |
+| Browser scenarios (`tests/automation_scripts/test_ui_scenarios.py`) | 10 | Pass |
 
-Warning: `PytestRemovedIn10Warning` on session-scoped fixtures defined as instance methods in [tests/test_ui.py](../../tests/test_ui.py). Not a failure; tracked as F-7 in the code review.
+Warning: `PytestRemovedIn10Warning` from pytest-playwright: a session-scoped fixture is defined as an instance method. This did not fail the suite.
 
 ## Requirement coverage
 
-| Requirement | Verified by | Status |
+| Requirement | Verification evidence | Result |
 |---|---|---|
-| FR-2, FR-3 filter options (incl. Internet and Building) | test_parse_filters_accepts_new_values, UI TC-01 to TC-20 | Pass |
-| FR-4 show matching properties only | test_single_amenity, test_search_combines_groups, TC-18 to TC-20 | Pass |
-| FR-5 OR within group | test_amenities_are_or_within_group, test_building_type_uses_or_rule, TC-18 to TC-20 | Pass |
-| FR-6 AND across groups | test_amenity_and_type_are_and_across_groups, test_internet_and_building_combine_across_groups | Pass |
-| FR-7, FR-9, FR-10 client behavior (Clear filters, debounce, stale responses) | UI TC-01 to TC-17, TC-14 (stale response) | Pass |
-| FR-8 no-results state | test_search_no_results_returns_zero, UI no-results scenarios | Pass |
-| NFR-1 results reflect filters | UI scenarios pos01 to pos04, neg01 to neg06 | Pass |
+| FR-1: Results-page filter controls | `test_index_serves_page`; browser filter scenarios | Pass |
+| FR-2 and FR-3: Amenity and property-type options | `test_parse_filters_accepts_new_values`; UI TC-01 to TC-20 | Pass in current implementation; Internet and Building scope remains unconfirmed |
+| FR-4: Results match selected filters | API filtering tests; UI single-filter scenarios | Pass |
+| FR-5: OR within a group | `test_amenities_are_or_within_group`, `test_types_are_or_within_group`; browser multi-select scenarios | Pass |
+| FR-6: AND across groups | `test_amenity_and_type_are_and_across_groups`, `test_internet_and_building_combine_across_groups`; combined browser scenarios | Pass |
+| FR-7 and FR-9: Deselect and clear filters | Browser TC-10, TC-11, TC-13 | Pass |
+| FR-8: No-results state | `test_search_no_results_returns_zero`; browser no-results scenario | Pass |
+| FR-10: Independent filter groups | `test_tc12_filter_groups_are_independent` | Pass |
+| FR-11: Internet and Building behavior | Parser, filter, API, and browser tests for these values | Behavior passes; product scope is still open (Q-5/Q-6) |
+| NFR-1: Results reflect current selection | Existing browser filter and stale-response tests pass | Partial: phase-6 finding F-1 identifies a debounce-window stale-response race not covered by the suite |
+| NFR-2: Selected state remains visible | URL reload/state browser test | Pass |
 
-## Gaps
+## Artifact quality and traceability
 
-- The Jira Gherkin scenarios do not yet cover Internet included or Building. Their behaviour is covered by TC-18 to TC-20 (confirmed by the user as Q-6).
-- Sample data only (D-3). Data-source tag verification (Q-3) remains open.
-- Jira summary title is stale (lists only Free WiFi, Breakfast; Hotel, Villa). Doc-only issue, no code impact.
+- Reviewed phase 0 through phase 6 documents for expected sections and requirement references. The chain runs from Jira story to requirements, architecture, design review, implementation plan, implementation summary, and code review.
+- The requirements artifact contains FR-1 through FR-11, NFR-1/NFR-2, open questions, and a scenario-to-requirement traceability table. Architecture and design review map components and coverage to requirement IDs; the implementation plan maps tasks to requirements.
+- Checked local Markdown links in all seven phase 0–6 documents. No broken local targets were found.
+- The code-review artifact identifies two uncovered medium-severity UI state risks: an older response may render before the debounce timer starts a replacement request, and failed requests leave previous results visible. The tests assert the error message and late stale response, but not these exact states.
 
-## Document quality check
+## Open items
 
-- All Phase 0 to Phase 6 artifacts were reviewed for consistency. Requirement IDs (FR-1 to FR-10, NFR-1 to NFR-2) and decisions (D-1 to D-3) are used consistently across the architecture, plan, and review documents.
-- Open question Q-4 (acceptance criteria field) is still listed in the requirements; it does not affect the implementation.
+- Q-5/Q-6: Confirm whether Internet included and Building are in scope and whether Internet is distinct from Free Wi-Fi.
+- T2/T4: Approve the production inventory source, schema/mapping, and representative records before integration.
+- T5: Confirm inventory scale and response-time expectations.
+- At the phase-7 run, code-review findings F-1 and F-2 were unresolved; they were fixed and reverified in phase 10 below.
+
+## Follow-up verification (phase 10)
+
+- Regression fixes: TC-32 verifies an older response is ignored when a filter changes during the debounce window; TC-33 verifies failed requests do not leave previous results presented as current.
+- Full suite: 65 passed, 0 failed, 1 pytest-playwright deprecation warning (17.83 seconds).
+- F-1 and F-2 are resolved. Product-scope and production-data decisions above remain open.
 
 ## Verdict
 
-Pass. All 51 tests pass across unit, API, and UI layers, and every functional requirement has at least one passing automated check. Open items are Q-3 (data source tags) and the stale Jira title; neither blocks the pull request.
+The phase-7 suite passed and its artifact/link checks succeeded. Follow-up verification in phase 10 confirms the two reported UI regressions are fixed, with 65 tests passing. Product-scope and production-data decisions remain open. No application source was changed during phase 7.
